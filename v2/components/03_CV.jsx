@@ -113,10 +113,10 @@ const langCV = {
     JP: 'じんせいけいけん',
   },
   bnb_hackathon_title: {
-    EN: 'BNB Hackathon 2026: Tolly Easy Trade',
-    TH: 'BNB Hackathon 2026: Tolly Easy Trade',
-    CN: 'BNB 黑客松 2026: Tolly Easy Trade',
-    JP: 'BNB ハッカソン 2026: Tolly Easy Trade',
+    EN: 'BNB Hackathon 2026',
+    TH: 'BNB Hackathon 2026',
+    CN: 'BNB 黑客松 2026',
+    JP: 'BNB ハッカソン 2026',
   },
   bnb_hackathon_location: {
     EN: 'Park Hyatt Bangkok',
@@ -124,9 +124,15 @@ const langCV = {
     CN: '柏悦酒店',
     JP: 'パークハイアットホテル',
   },
+  project_name: {
+    EN: 'Project Name:',
+    TH: 'ชื่อโปรเจกต์:',
+    CN: '项目名称：',
+    JP: 'プロジェクト名：',
+  },
   trader_journey_title: {
     EN: 'Jul 2021 - Present',
-    TH: 'กรกฎาคม 2021 - ปัจจุบัน',
+    TH: 'ก.ค. 2021 - ปัจจุบัน',
     CN: '2021年7月 - 至今',
     JP: '2021年7月 - 現在',
   },
@@ -725,8 +731,13 @@ const CV = () => {
                 </div>
                 <div className="basis-full"></div>
                 <div className="flex flex-row text-sm sm:text-base">
+                  <span className="text-nowrap indent-8"><i class="fa-solid fa-folder"></i></span>
+                  <span className="pl-2">{langCV.project_name[l]} Tolly Easy Trade</span>
+                </div>
+                <div className="basis-full"></div>
+                <div className="flex flex-row text-sm sm:text-base">
                   <span className="text-nowrap indent-8"><i class="fa-solid fa-calendar-alt"></i></span>
-                  <span className="pl-2">27 {langCV.nov[l]} 2026 - 29 {langCV.nov[l]} 2026 (3 {langCV.days[l]})</span>
+                  <span className="pl-2">27 {langCV.nov[l]} 2026 - 29 {langCV.nov[l]} 2026: 3 {langCV.days[l]}</span>
                 </div>
                 <div className="basis-full"></div>
                 <div className="flex flex-row text-sm sm:text-base">
