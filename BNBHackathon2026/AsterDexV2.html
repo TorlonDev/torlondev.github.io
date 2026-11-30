@@ -165,7 +165,7 @@
         Available Balance: <span id="available_balance">-</span>&nbsp;USDT&nbsp;<button
             onclick="checkAvailableBalanceAndExistPosition(() => { checkExchangeInfo(() => {checkPercentMarket(() => { refreshTable()})}) })">Check
             Balance</button><br /><br />
-        Atlas Oracle API Key : <input id="atlas_api_key" type="password" style="width: 40%;" value="" /><br /><br />
+        <!-- Atlas Oracle API Key : <input id="atlas_api_key" type="password" style="width: 40%;" value="" /><br /><br /> -->
         <button onclick="checkAtlasConsensus(() => { refreshTable() })">Check Consensus on Atlas</button>
         <br /><br />
 
@@ -352,12 +352,6 @@
                     name: 'Aster Wallet',
                     provider: asterProvider,
                     installUrl: 'https://www.asterdex.com/en/api-wallet'
-                },
-                {
-                    id: 'binance',
-                    name: 'Binance Wallet',
-                    provider: binanceProvider,
-                    installUrl: 'https://www.binance.com/en/web3wallet'
                 },
                 ...ethereumProviders
                     .filter(provider => provider !== metamaskProvider && provider !== binanceProvider && provider !== asterProvider)
@@ -1325,6 +1319,8 @@
         ['csvFile', 'csvMultipleFiles'].forEach(id =>
             document.getElementById(id).addEventListener('change', () => alert(message))
         );
+
+        alert("Working Coming Soon if I get some support ~")
     </script>
 </body>
 
