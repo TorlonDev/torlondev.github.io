@@ -24,10 +24,10 @@ const langCV = {
     JP: 'NATTHAKORN NAKHASENO',
   },
   my_role: {
-    EN: 'Full Stack Developer / Software Engineer.',
-    TH: 'นักพัฒนาเต็มระบบ / วิศวกรซอฟต์แวร์',
-    CN: '全栈开发者 / 软件工程师.',
-    JP: 'フルスタック開発者 / ソフトウェア技術者。',
+    EN: 'Full Stack Developer / Software Engineer / Trader / Crypto Researcher',
+    TH: 'นักพัฒนาเต็มระบบ / วิศวกรซอฟต์แวร์ / เทรดเดอร์ / นักวิจัยคริปโตเคอเรนซี',
+    CN: '全栈开发者 / 软件工程师 / 交易员 / 加密货币研究员',
+    JP: 'フルスタック開発者 / ソフトウェア技術者。/ トレーダー / 暗号資産研究者。',
   },
 
   professional_summary: {
@@ -37,7 +37,7 @@ const langCV = {
     JP: 'しょくむ ようやく',
   },
 
-  professional_detail : [
+  professional_detail: [
     {
       EN: 'I am an experienced programmer with a proven ability to fix any bug. I never decline tasks and am always willing to take on the most challenging assignments. I frequently choose to select tasks last during task allocation, which often leads me to handle complex tasks, including building systems from scratch, adding new features, fixing bugs, and improving performance.',
       TH: 'ผมเป็นโปรแกรมเมอร์มากประสบการณ์ ไม่มีบั๊กไหนที่ผมแก้ไม่ได้ ผมไม่เคยปฎิเสธงาน ผมเป็นคนที่ชอบเสียสละ เช่น เวลาที่ทีมแบ่งงานกัน ผมจะรอเลือกงานคนสุดท้ายทุกครั้ง ก็เลยมีโอกาสได้ทำงานที่ยากๆ บ่อยครั้ง ทั้งการสร้างทุกอย่างจากจุดเริ่มต้น, การเพิ่มฟีเจอร์ใหม่ๆ, การแก้บั๊ก และการทำให้ระบบเร็วขึ้น',
@@ -105,6 +105,36 @@ const langCV = {
     TH: 'วัน',
     CN: '天',
     JP: '日',
+  },
+  life_experience: {
+    EN: 'LIFE EXPERIENCE',
+    TH: 'ประสบการณ์ชีวิต',
+    CN: '人生经历',
+    JP: 'じんせいけいけん',
+  },
+  bnb_hackathon_title: {
+    EN: 'BNB Hackathon 2026: Tolly Easy Trade',
+    TH: 'BNB Hackathon 2026: Tolly Easy Trade',
+    CN: 'BNB 黑客松 2026: Tolly Easy Trade',
+    JP: 'BNB ハッカソン 2026: Tolly Easy Trade',
+  },
+  bnb_hackathon_location: {
+    EN: 'Park Hyatt Bangkok',
+    TH: 'Park Hyatt กรุงเทพฯ',
+    CN: '柏悦酒店',
+    JP: 'パークハイアットホテル',
+  },
+  trader_journey_title: {
+    EN: 'Jul 2021 - Present',
+    TH: 'กรกฎาคม 2021 - ปัจจุบัน',
+    CN: '2021年7月 - 至今',
+    JP: '2021年7月 - 現在',
+  },
+  trader_journey_detail: {
+    EN: 'Transitioned from a programmer to a trader and cryptocurrency market researcher, beginning a new journey focused on trading and market research.',
+    TH: 'เปลี่ยนจากโปรแกรมเมอร์มาเป็นเทรดเดอร์และนักวิจัยตลาดคริปโตเคอเรนซี โดยเริ่มเส้นทางใหม่ที่เน้นการเทรดและการวิจัยตลาด',
+    CN: '从程序员转型为交易员和加密货币市场研究者，开启专注于交易与市场研究的新旅程。',
+    JP: 'プログラマーからトレーダー兼暗号資産市場リサーチャーへ転身し、取引と市場調査に特化した新たな道を歩み始めました。',
   },
   work_experience: {
     EN: 'WORK EXPERIENCE',
@@ -389,11 +419,11 @@ const CV = () => {
             color: var(--color)
           }
 
-          ${ isFBApp ? `
+          ${isFBApp ? `
             .svg-inline--fa {
               margin-bottom: 2px;
             }
-          `: '' }
+          `: ''}
         ` + mobileCSS(`
           .btn_cv_pdf {
             margin-right: 20px;
@@ -604,7 +634,7 @@ const CV = () => {
         </div>
 
         <p className="flex flex-row flex-wrap justify-center sm:flex-col sm:items-center sm:mt-1">
-          <p className="whitespace-nowrap"><i class="fa-solid fa-house"></i> : <span>{isTH ? 'ถนนวิทยุ เขตปทุมวัน' : 'Wireless Rd. Pathumwan,'}</span></p><p class={`ml-1 sm:ml-0 ${isFBApp ? 'mt-1': ''}`}>{isTH ? 'กรุงเทพฯ 10330.' : 'Bangkok 10330.'}</p>
+          <p className="whitespace-nowrap"><i class="fa-solid fa-house"></i> : <span>{isTH ? 'ถนนวิทยุ เขตปทุมวัน' : 'Wireless Rd. Pathumwan,'}</span></p><p class={`ml-1 sm:ml-0 ${isFBApp ? 'mt-1' : ''}`}>{isTH ? 'กรุงเทพฯ 10330.' : 'Bangkok 10330.'}</p>
         </p>
         <div className="basis-full sm:basis-0"></div>
         {/* <div id="map_tol"></div> */}
@@ -678,6 +708,71 @@ const CV = () => {
         </div>
 
         <div className="p-2 px-5 text-xl" style={{
+          'backgroundColor': 'var(--cvCoverColor)',
+          borderBottomRightRadius: '25px',
+          borderTopLeftRadius: '25px',
+          borderBottomLeftRadius: '25px',
+          textAlign: 'right'
+        }}><i class="fa-solid fa-seedling pr-3"></i>{langCV.life_experience[l]}</div>
+
+        <div class="timeline-right py-2 text-sm">
+          <div class="container-right right-t">
+            <div className="content-right p-5">
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
+                <div className="flex flex-row text-xl">
+                  <span className="text-nowrap"><i class="fa-solid fa-trophy"></i></span>
+                  <span className="pl-2">{langCV.bnb_hackathon_title[l]}</span>
+                </div>
+                <div className="basis-full"></div>
+                <div className="flex flex-row text-sm sm:text-base">
+                  <span className="text-nowrap indent-8"><i class="fa-solid fa-calendar-alt"></i></span>
+                  <span className="pl-2">27 {langCV.nov[l]} 2026 - 29 {langCV.nov[l]} 2026 (3 {langCV.days[l]})</span>
+                </div>
+                <div className="basis-full"></div>
+                <div className="flex flex-row text-sm sm:text-base">
+                  <span className="text-nowrap indent-8"><i class="fa-solid fa-location-dot"></i></span>
+                  <span className="pl-2">{langCV.bnb_hackathon_location[l]}</span>
+                </div>
+                <div className="basis-full"></div>
+                <div className="flex flex-row text-sm sm:text-base">
+                  <span className="text-nowrap indent-8"><i class="fa-solid fa-link"></i></span>
+                  <a className="pl-2 a_link" href="https://www.hackquest.io/projects/Tolly-Easy-Trade" target="_blank">hackquest.io/projects/Tolly-Easy-Trade</a>
+                </div>
+                <div className="basis-full"></div>
+                <div className="flex flex-row text-sm sm:text-base">
+                  <span className="text-nowrap indent-8"><i class="fa-solid fa-link"></i></span>
+                  <a className="pl-2 a_link" href="https://torlondev.js.org/BNBHackathon2026" target="_blank">Demo</a>
+                </div>
+              </div>
+
+              <video
+                className="w-full mt-3"
+                controls
+                preload="metadata"
+                playsInline
+                style={{ maxHeight: '360px', objectFit: 'contain', backgroundColor: 'black' }}
+              >
+                <source src="v2/vid/DemoTollyEasyTradeVid.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="container-right right-t">
+            <div class="content-right p-5">
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
+                <div className="flex flex-row text-xl">
+                  <span className="text-nowrap"><i class="fa-solid fa-chart-line"></i></span>
+                  <span className="pl-2">{langCV.trader_journey_title[l]}</span>
+                </div>
+                <div className="basis-full"></div>
+                <div className="text-sm sm:text-base indent-8 py-1">
+                  {langCV.trader_journey_detail[l]}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-2 px-5 text-xl" style={{
           flexBasis: 'auto',
           'backgroundColor': 'var(--cvCoverColor)',
           borderBottomLeftRadius: '25px',
@@ -689,7 +784,7 @@ const CV = () => {
           <div class="container-left left-t">
             <div class="content-left p-5">
 
-              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-xl">
                   <span className="text-nowrap"><i class='fa-solid fa-building'></i></span>
                   <span className="pl-2">Luma Health Insurance</span>
@@ -705,7 +800,7 @@ const CV = () => {
                   <span className="pl-2">{langCV.luma_roles[l]}</span>
                 </div>
               </div>
- 
+
               <div id="work_detail_3" className="work_detail">
                 <FilmStripRow isTop />
                 <div style={{ overflow: 'hidden', overflowX: 'scroll', aspectRatio: `${isSafari ? '16 / 5' : '16 / 6'}` }}
@@ -728,7 +823,7 @@ const CV = () => {
           <div class="container-left left-t">
             <div class="content-left p-5">
 
-              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-xl">
                   <span className="text-nowrap"><i class='fa-solid fa-building'></i></span>
                   <span className="pl-2">Scale360</span>
@@ -764,7 +859,7 @@ const CV = () => {
           <div class="container-left left-t">
             <div class="content-left p-5">
 
-              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-xl">
                   <span className="text-nowrap"><i class='fa-solid fa-building'></i></span>
                   <span className="pl-2">True Corporation</span>
@@ -812,7 +907,7 @@ const CV = () => {
           <div class="container-right right-t">
             <div class="content-right p-5">
 
-              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-xl">
                   <span className="text-nowrap"><i class='fa-solid fa-school'></i></span>
                   <span className="pl-2">Panyapiwat Institute Of Management</span>
@@ -845,7 +940,7 @@ const CV = () => {
           <div class="container-right right-t">
             <div class="content-right p-5">
 
-              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base pb-2" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-xl">
                   <span className="text-nowrap"><i class='fa-solid fa-school'></i></span>
                   <span className="pl-2">Trimit Wittayalai School</span>
@@ -872,7 +967,7 @@ const CV = () => {
           <div class="container-right right-t">
             <div class="content-right p-5">
 
-              <div className="flex flex-row flex-wrap text-base" style={{ columnGap: '2px', rowGap:'2px' }}>
+              <div className="flex flex-row flex-wrap text-base" style={{ columnGap: '2px', rowGap: '2px' }}>
                 <div className="flex flex-row text-lg">
                   <span className="text-nowrap"><i class='fa-solid fa-school'></i></span>
                   <span className="pl-2">Benchamarachuthit Chanthaburi School</span>
