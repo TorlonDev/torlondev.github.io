@@ -27,6 +27,29 @@
             width: min(100%, 760px);
         }
 
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 10px 15px;
+            border: 1px solid rgba(226, 194, 137, .32);
+            color: #e9e1d0;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .back-button:hover {
+            border-color: #e2c289;
+            background: rgba(226, 194, 137, .1);
+        }
+
+        .back-button:focus-visible {
+            outline: 2px solid #e2c289;
+            outline-offset: 3px;
+        }
+
         .note {
             padding: clamp(28px, 6vw, 56px);
             border: 1px solid rgba(226, 194, 137, .2);
@@ -151,6 +174,7 @@
 
 <body>
     <main>
+        <a class="back-button" href="./index.html"><span aria-hidden="true">←</span>Back</a>
         <div class="note">
             <p class="analysis-label"><strong>Technical Analysis:</strong></p>
             <ol class="analysis-list">
