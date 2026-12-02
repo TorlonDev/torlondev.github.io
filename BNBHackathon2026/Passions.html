@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <title>Why I Built Tolly Easy Trade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 24px;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 0, #29251c 0, #111110 58%);
+      color: #e9e1d0;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 700px); }
+    .roadmap {
+      margin-bottom: 24px;
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid rgba(226, 194, 137, .2);
+      background: rgba(24, 23, 20, .8);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+    }
+    .roadmap h1,
+    .passions-title {
+      margin: 0;
+      color: #e2c289;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+    }
+    .roadmap h1 { margin-bottom: 16px; font-size: 30px; }
+    .roadmap ol { margin: 0; padding: 0; list-style: none; }
+    .roadmap li {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(226, 194, 137, .14);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .roadmap time { color: #e2c289; font-weight: 500; }
+    .passions-title { margin: 0 0 14px; font-size: 30px; }
+    p {
+      margin: 0;
+      padding: clamp(28px, 6vw, 56px);
+      border: 1px solid rgba(226, 194, 137, .2);
+      background: rgba(24, 23, 20, .8);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.9;
+    }
+    p::first-letter {
+      float: left;
+      margin: 7px 10px 0 0;
+      color: #e2c289;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 3.8em;
+      line-height: .8;
+    }
+    .gallery {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(226, 194, 137, .2);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .2);
+    }
+    @media (max-width: 480px) {
+      body { padding: 20px 16px; }
+      .roadmap li { grid-template-columns: 1fr; gap: 4px; }
+      p { line-height: 1.8; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <h1 id="roadmap-title">Tentative Roadmap</h1>
+      <ol>
+        <li>
+          <time datetime="2026-12">December 2026</time>
+          <span>Improve security, enhance the UX/UI design, and gather initial feedback.</span>
+        </li>
+        <li>
+          <time datetime="2027-01">January 2027</time>
+          <span>Invite close friends to use the platform and collect more feedback to improve the system.</span>
+        </li>
+        <li>
+          <time datetime="2027-02">February 2027</time>
+          <span>Prepare Tolly Easy Trade for global users and expand its accessibility worldwide.</span>
+        </li>
+      </ol>
+    </section>
+    <h2 class="passions-title">Passions</h2>
+    <p>At first, I never intended to build Tolly Easy Trade for anyone else. It was originally designed for my own personal use. Then one day, a close friend of mine messaged me and asked which cryptocurrency would be worth trading. So, I started running Tolly Easy Trade locally on my computer to find promising trading signals and sent the results back to my friend. My friend found a suitable trading opportunity, followed the signal, and made a profit!!! <br/><br/> The next day, the same friend messaged me again, asking which coins looked promising to trade. Once again, I ran my system, searched for potential trading signals, and sent the results back. My friend followed the signals and apparently made another profit! That's when I started thinking: Maybe it's finally time to turn Tolly Easy Trade into a system that my friends and other people can use themselves. That way, I won't have to keep running it and sending signals to my friends manually every time. Haha!</p>
+    <div class="gallery">
+      <img src="./img/friend1.png" alt="Trading conversation screenshot 1" loading="lazy" decoding="async">
+      <img src="./img/friend2.png" alt="Trading conversation screenshot 2" loading="lazy" decoding="async">
+      <img src="./img/friend3.png" alt="Trading conversation screenshot 3" loading="lazy" decoding="async">
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111110">
+    <title>Research — Tolly Easy Trade</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 24px;
+            place-items: center;
+            background: radial-gradient(ellipse at 50% 0, #29251c 0, #111110 58%);
+            color: #e9e1d0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            width: min(100%, 760px);
+        }
+
+        .note {
+            padding: clamp(28px, 6vw, 56px);
+            border: 1px solid rgba(226, 194, 137, .2);
+            background: rgba(24, 23, 20, .8);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+        }
+
+        p {
+            margin: 0;
+            font-size: clamp(16px, 2vw, 18px);
+            line-height: 1.9;
+        }
+
+        p+p {
+            margin-top: 1.2em;
+            padding-top: 1.2em;
+            border-top: 1px solid rgba(226, 194, 137, .16);
+        }
+
+        strong {
+            color: #e2c289;
+            font-weight: 600;
+        }
+
+        .analysis-label {
+            margin-bottom: 12px;
+        }
+
+        .analysis-list {
+            margin: 0;
+            padding-left: 1.4em;
+            font-size: clamp(16px, 2vw, 18px);
+            line-height: 1.8;
+        }
+
+        .analysis-list>li {
+            padding-left: .2em;
+        }
+
+        .analysis-list>li+li {
+            margin-top: 12px;
+        }
+
+        .analysis-list>li::marker {
+            color: #e2c289;
+            font-weight: 600;
+        }
+
+        .btc-copy {
+            margin-top: 8px;
+        }
+
+        .btc-copy p {
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .btc-copy p+p {
+            margin-top: 10px;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .strategy-copy {
+            margin-top: 1.2em;
+            padding-top: 1.2em;
+            border-top: 1px solid rgba(226, 194, 137, .16);
+        }
+
+        .gallery-title {
+            margin: 32px 0 16px;
+            color: #e2c289;
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 500;
+        }
+
+        .gallery-copy {
+            margin-bottom: 20px;
+            color: #c4bfae;
+        }
+
+        .gallery-copy p {
+            margin: 0 0 12px;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .gallery-copy p+p {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .gallery-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery {
+            display: grid;
+            gap: 16px;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid rgba(226, 194, 137, .2);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .2);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 16px;
+            }
+
+            p {
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="note">
+            <p class="analysis-label"><strong>Technical Analysis:</strong></p>
+            <ol class="analysis-list">
+                <li><strong>Max Leverage:</strong> Use maximum leverage as the main indicator for assessing risk.</li>
+                <li><strong>Volume Analysis:</strong> Analyze trading volume to confirm trend strength and direction.
+                </li>
+                <li>
+                    <strong>BTC Price Movement</strong>
+                    <div class="btc-copy">
+                        <p>Bitcoin's price movement varies from day to day. Some days, BTC remains relatively stable,
+                            while on others, it experiences sharp drops or strong rallies.</p>
+                        <p>This information can be used as an additional factor when making trading decisions.</p>
+                        <p>But did you know? Whenever BTC experiences a significant drop, Tolly Easy Trade tends to
+                            generate good trading signals that day.</p>
+                        <p>Why is that? Let's find out!</p>
+                    </div>
+                </li>
+                <li><strong>Proprietary Algorithm:</strong> Compares current market conditions with historical market
+                    data to identify potential trading opportunities.</li>
+            </ol>
+            <p class="strategy-copy"><strong>Recommended Strategy:</strong> Use a DCA Bot with a price-percentage-based
+                step strategy to manage entries at different price levels.</p>
+        </div>
+        <h1 class="gallery-title">Example Research Graph</h1>
+        <div class="gallery-copy">
+            <p>This is just a small sample of the trading signals generated by my system for the <strong>75x Max
+                    Leverage</strong> group.</p>
+            <p>I have additional historical data for other Max Leverage groups, including daily records of multiple
+                trading signals provided by Tolly Easy Trade. The available data goes back further, covering the entire
+                months of <strong>November 2026, October 2026 and September 2026</strong>.</p>
+            <p>The data is not limited to the 75x Max Leverage group. I also have trading signals from other leverage
+                groups, including <strong>50x, 40x, 25x, 20x, and even lower leverage levels</strong>.</p>
+        </div>
+        <div class="gallery" aria-label="Example research graphs">
+            <img src="./img/example-research/1.jpg" alt="Example research graph 1" loading="lazy" decoding="async">
+            <img src="./img/example-research/2.jpg" alt="Example research graph 2" loading="lazy" decoding="async">
+            <img src="./img/example-research/3.jpg" alt="Example research graph 3" loading="lazy" decoding="async">
+            <img src="./img/example-research/4.jpg" alt="Example research graph 4" loading="lazy" decoding="async">
+            <img src="./img/example-research/5.jpg" alt="Example research graph 5" loading="lazy" decoding="async">
+            <img src="./img/example-research/6.jpg" alt="Example research graph 6" loading="lazy" decoding="async">
+            <img src="./img/example-research/7.jpg" alt="Example research graph 7" loading="lazy" decoding="async">
+            <img src="./img/example-research/8.jpg" alt="Example research graph 8" loading="lazy" decoding="async">
+            <img src="./img/example-research/9.jpg" alt="Example research graph 9" loading="lazy" decoding="async">
+            <br>
+            <p>If you would like to see more historical data previously provided by Tolly Easy Trade, please feel free
+                to contact me. ^_^</p>
+            <br />
+            <img src="./img/example-research/10.png" alt="Example research graph 1" loading="lazy" decoding="async">
+            <img src="./img/example-research/11.png" alt="Example research graph 2" loading="lazy" decoding="async">
+            <img src="./img/example-research/12.png" alt="Example research graph 3" loading="lazy" decoding="async">
+        </div>
+    </main>
+</body>
+
+</html>
