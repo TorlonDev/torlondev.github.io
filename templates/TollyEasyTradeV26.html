@@ -340,9 +340,14 @@
     <script type="text/javascript">
         const binance_api_url = "https://fapi.binance.com"
 
+        $.ajaxPrefilter(function (options, originalOptions, jqXHR) {
+            if (options.url.indexOf(binance_api_url) === 0) {
+                jqXHR.setRequestHeader("X-MBX-APIKEY", $('#binance_api_key').val())
+            }
+        })
+
         function binanceSignatureSign(qs) {
             $.ajaxSetup({
-                headers: { "X-MBX-APIKEY": $('#binance_api_key').val(), },
                 contentType: "application/json; charset=utf-8",
             })
 
@@ -2027,6 +2032,7 @@
 
                             if (coinData) {
                                 coinInfo.atlasConsensusStatus = coinData.consensusStatus
+                                coinInfo.atlasConsensusScore = coinData.consensusScore
                             }
 
                             resolve()
@@ -2040,12 +2046,16 @@
             }
 
             function getAtlasConsensusLabel(symbol) {
-                const { atlasConsensusStatus } = positionListSymbolKey[symbol]
+                const { atlasConsensusStatus, atlasConsensusScore } = positionListSymbolKey[symbol]
                 if (!atlasConsensusStatus) {
                     return ''
                 }
 
-                return ` | Consensus ${atlasConsensusStatus}`
+                const scoreLabel = atlasConsensusScore !== undefined && atlasConsensusScore !== null
+                    ? ` ${Number(atlasConsensusScore).toFixed(2)}`
+                    : ''
+
+                return ` / Consensus - ${atlasConsensusStatus}${scoreLabel}`
             }
 
 
@@ -2131,7 +2141,7 @@
                                 let volume = formatLargeNumber(positionListSymbolKey[v.symbol].volume || 0)
                                 let maxLeverage = positionListSymbolKey[v.symbol].maxLeverage || 0
 
-                                const txt_show = `${v.symbol.replace("USDT", "")} ${parseFloat(positionListSymbolKey[v.symbol].priceChangePercent).toFixed(1)} Risk ${v.risk.toFixed(1)}${maxLeverage > 0 ? ` Lev ${maxLeverage}` : ''} (C - ${countTrade} / V - ${volume})${getAtlasConsensusLabel(v.symbol)}`
+                                const txt_show = `${v.symbol.replace("USDT", "")} ${parseFloat(positionListSymbolKey[v.symbol].priceChangePercent).toFixed(1)} Risk ${v.risk.toFixed(1)}${maxLeverage > 0 ? ` Lev ${maxLeverage}` : ''} (C - ${countTrade} / V - ${volume}${getAtlasConsensusLabel(v.symbol)})`
 
                                 let sizeOfVolume = 'K'
 
@@ -2230,7 +2240,7 @@
                                 let volume = formatLargeNumber(positionListSymbolKey[v.symbol].volume || 0)
                                 let maxLeverage = positionListSymbolKey[v.symbol].maxLeverage || 0
 
-                                const txt_show = `${v.symbol.replace("USDT", "")} ${parseFloat(positionListSymbolKey[v.symbol].priceChangePercent).toFixed(1)} Risk ${v.risk.toFixed(1)}${maxLeverage > 0 ? ` Lev ${maxLeverage}` : ''} (C - ${countTrade} / V - ${volume})${getAtlasConsensusLabel(v.symbol)}`
+                                const txt_show = `${v.symbol.replace("USDT", "")} ${parseFloat(positionListSymbolKey[v.symbol].priceChangePercent).toFixed(1)} Risk ${v.risk.toFixed(1)}${maxLeverage > 0 ? ` Lev ${maxLeverage}` : ''} (C - ${countTrade} / V - ${volume}${getAtlasConsensusLabel(v.symbol)})`
 
                                 let sizeOfVolume = 'K'
 
