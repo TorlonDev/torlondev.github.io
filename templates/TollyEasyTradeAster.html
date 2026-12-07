@@ -2014,23 +2014,14 @@
                 let upText = `Gainer ${labelClass} :\n`;
                 let downText = `Loser ${labelClass} :\n`;
 
-                let LevMoreThan75GainerVolumeK = ''
-                let LevMoreThan75LoserVolumeK = ''
-                let LevMoreThan75GainerVolumeM = ''
-                let LevMoreThan75LoserVolumeM = ''
-                let LevMoreThan75GainerVolumeB = ''
-                let LevMoreThan75LoserVolumeB = ''
-                let LevMoreThan75GainerVolumeT = ''
-                let LevMoreThan75LoserVolumeT = ''
-
-                let Lev75GainerVolumeK = ''
-                let Lev75LoserVolumeK = ''
-                let Lev75GainerVolumeM = ''
-                let Lev75LoserVolumeM = ''
-                let Lev75GainerVolumeB = ''
-                let Lev75LoserVolumeB = ''
-                let Lev75GainerVolumeT = ''
-                let Lev75LoserVolumeT = ''
+                let LevMoreThan50GainerVolumeK = ''
+                let LevMoreThan50LoserVolumeK = ''
+                let LevMoreThan50GainerVolumeM = ''
+                let LevMoreThan50LoserVolumeM = ''
+                let LevMoreThan50GainerVolumeB = ''
+                let LevMoreThan50LoserVolumeB = ''
+                let LevMoreThan50GainerVolumeT = ''
+                let LevMoreThan50LoserVolumeT = ''
 
                 let Lev50GainerVolumeK = ''
                 let Lev50LoserVolumeK = ''
@@ -2041,23 +2032,14 @@
                 let Lev50GainerVolumeT = ''
                 let Lev50LoserVolumeT = ''
 
-                let Lev40GainerVolumeK = ''
-                let Lev40LoserVolumeK = ''
-                let Lev40GainerVolumeM = ''
-                let Lev40LoserVolumeM = ''
-                let Lev40GainerVolumeB = ''
-                let Lev40LoserVolumeB = ''
-                let Lev40GainerVolumeT = ''
-                let Lev40LoserVolumeT = ''
-
-                let LevLessThan40GainerVolumeK = ''
-                let LevLessThan40LoserVolumeK = ''
-                let LevLessThan40GainerVolumeM = ''
-                let LevLessThan40LoserVolumeM = ''
-                let LevLessThan40GainerVolumeB = ''
-                let LevLessThan40LoserVolumeB = ''
-                let LevLessThan40GainerVolumeT = ''
-                let LevLessThan40LoserVolumeT = ''
+                let LevLessThan50GainerVolumeK = ''
+                let LevLessThan50LoserVolumeK = ''
+                let LevLessThan50GainerVolumeM = ''
+                let LevLessThan50LoserVolumeM = ''
+                let LevLessThan50GainerVolumeB = ''
+                let LevLessThan50LoserVolumeB = ''
+                let LevLessThan50GainerVolumeT = ''
+                let LevLessThan50LoserVolumeT = ''
 
                 // เก็บ symbol ที่แสดงไปแล้ว
                 const shownUpSymbols = new Set();
@@ -2103,27 +2085,17 @@
                                     sizeOfVolume = 'T'
                                 }
 
-                                if (maxLeverage > 75) {
+                                if (maxLeverage > 50) {
                                     if (sizeOfVolume == 'K') {
-                                        LevMoreThan75GainerVolumeK += `\n${txt_show}`
+                                        LevMoreThan50GainerVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
-                                        LevMoreThan75GainerVolumeM += `\n${txt_show}`
+                                        LevMoreThan50GainerVolumeM += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'B') {
-                                        LevMoreThan75GainerVolumeB += `\n${txt_show}`
+                                        LevMoreThan50GainerVolumeB += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'T') {
-                                        LevMoreThan75GainerVolumeT += `\n${txt_show}`
+                                        LevMoreThan50GainerVolumeT += `\n${txt_show}`
                                     }
-                                } else if (maxLeverage == 75) {
-                                    if (sizeOfVolume == 'K') {
-                                        Lev75GainerVolumeK += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'M') {
-                                        Lev75GainerVolumeM += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'B') {
-                                        Lev75GainerVolumeB += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'T') {
-                                        Lev75GainerVolumeT += `\n${txt_show}`
-                                    }
-                                } else if (maxLeverage == 50) {
+                                } else if (maxLeverage === 50) {
                                     if (sizeOfVolume == 'K') {
                                         Lev50GainerVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
@@ -2133,25 +2105,15 @@
                                     } else if (sizeOfVolume == 'T') {
                                         Lev50GainerVolumeT += `\n${txt_show}`
                                     }
-                                } else if (maxLeverage == 40) {
-                                    if (sizeOfVolume == 'K') {
-                                        Lev40GainerVolumeK += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'M') {
-                                        Lev40GainerVolumeM += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'B') {
-                                        Lev40GainerVolumeB += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'T') {
-                                        Lev40GainerVolumeT += `\n${txt_show}`
-                                    }
                                 } else {
                                     if (sizeOfVolume == 'K') {
-                                        LevLessThan40GainerVolumeK += `\n${txt_show}`
+                                        LevLessThan50GainerVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
-                                        LevLessThan40GainerVolumeM += `\n${txt_show}`
+                                        LevLessThan50GainerVolumeM += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'B') {
-                                        LevLessThan40GainerVolumeB += `\n${txt_show}`
+                                        LevLessThan50GainerVolumeB += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'T') {
-                                        LevLessThan40GainerVolumeT += `\n${txt_show}`
+                                        LevLessThan50GainerVolumeT += `\n${txt_show}`
                                     }
                                 }
 
@@ -2202,27 +2164,17 @@
                                     sizeOfVolume = 'T'
                                 }
 
-                                if (maxLeverage > 75) {
+                                if (maxLeverage > 50) {
                                     if (sizeOfVolume == 'K') {
-                                        LevMoreThan75LoserVolumeK += `\n${txt_show}`
+                                        LevMoreThan50LoserVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
-                                        LevMoreThan75LoserVolumeM += `\n${txt_show}`
+                                        LevMoreThan50LoserVolumeM += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'B') {
-                                        LevMoreThan75LoserVolumeB += `\n${txt_show}`
+                                        LevMoreThan50LoserVolumeB += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'T') {
-                                        LevMoreThan75LoserVolumeT += `\n${txt_show}`
+                                        LevMoreThan50LoserVolumeT += `\n${txt_show}`
                                     }
-                                } else if (maxLeverage == 75) {
-                                    if (sizeOfVolume == 'K') {
-                                        Lev75LoserVolumeK += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'M') {
-                                        Lev75LoserVolumeM += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'B') {
-                                        Lev75LoserVolumeB += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'T') {
-                                        Lev75LoserVolumeT += `\n${txt_show}`
-                                    }
-                                } else if (maxLeverage == 50) {
+                                } else if (maxLeverage === 50) {
                                     if (sizeOfVolume == 'K') {
                                         Lev50LoserVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
@@ -2232,25 +2184,15 @@
                                     } else if (sizeOfVolume == 'T') {
                                         Lev50LoserVolumeT += `\n${txt_show}`
                                     }
-                                } else if (maxLeverage == 40) {
-                                    if (sizeOfVolume == 'K') {
-                                        Lev40LoserVolumeK += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'M') {
-                                        Lev40LoserVolumeM += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'B') {
-                                        Lev40LoserVolumeB += `\n${txt_show}`
-                                    } else if (sizeOfVolume == 'T') {
-                                        Lev40LoserVolumeT += `\n${txt_show}`
-                                    }
                                 } else {
                                     if (sizeOfVolume == 'K') {
-                                        LevLessThan40LoserVolumeK += `\n${txt_show}`
+                                        LevLessThan50LoserVolumeK += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'M') {
-                                        LevLessThan40LoserVolumeM += `\n${txt_show}`
+                                        LevLessThan50LoserVolumeM += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'B') {
-                                        LevLessThan40LoserVolumeB += `\n${txt_show}`
+                                        LevLessThan50LoserVolumeB += `\n${txt_show}`
                                     } else if (sizeOfVolume == 'T') {
-                                        LevLessThan40LoserVolumeT += `\n${txt_show}`
+                                        LevLessThan50LoserVolumeT += `\n${txt_show}`
                                     }
                                 }
 
@@ -2264,46 +2206,30 @@
                 }
 
                 return `${upText}\n${downText}\n` +
-                    `${LevMoreThan75GainerVolumeK ? `Lev > 75 Volume K (Gainer) -${LevMoreThan75GainerVolumeK}\n\n` : ''}` +
-                    `${LevMoreThan75LoserVolumeK ? `Lev > 75 Volume K (Loser) -${LevMoreThan75LoserVolumeK}\n\n` : ''}` +
-                    `${LevMoreThan75GainerVolumeM ? `Lev > 75 Volume M (Gainer) -${LevMoreThan75GainerVolumeM}\n\n` : ''}` +
-                    `${LevMoreThan75LoserVolumeM ? `Lev > 75 Volume M (Loser) -${LevMoreThan75LoserVolumeM}\n\n` : ''}` +
-                    `${LevMoreThan75GainerVolumeB ? `Lev > 75 Volume B (Gainer) -${LevMoreThan75GainerVolumeB}\n\n` : ''}` +
-                    `${LevMoreThan75LoserVolumeB ? `Lev > 75 Volume B (Loser) -${LevMoreThan75LoserVolumeB}\n\n` : ''}` +
-                    `${LevMoreThan75GainerVolumeT ? `Lev > 75 Volume T (Gainer) -${LevMoreThan75GainerVolumeT}\n\n` : ''}` +
-                    `${LevMoreThan75LoserVolumeT ? `Lev > 75 Volume T (Loser) -${LevMoreThan75LoserVolumeT}\n\n` : ''}` +
-                    `${Lev75GainerVolumeK ? `Lev 75 Volume K (Gainer) -${Lev75GainerVolumeK}\n\n` : ''}` +
-                    `${Lev75LoserVolumeK ? `Lev 75 Volume K (Loser) -${Lev75LoserVolumeK}\n\n` : ''}` +
-                    `${Lev75GainerVolumeM ? `Lev 75 Volume M (Gainer) -${Lev75GainerVolumeM}\n\n` : ''}` +
-                    `${Lev75LoserVolumeM ? `Lev 75 Volume M (Loser) -${Lev75LoserVolumeM}\n\n` : ''}` +
-                    `${Lev75GainerVolumeB ? `Lev 75 Volume B (Gainer) -${Lev75GainerVolumeB}\n\n` : ''}` +
-                    `${Lev75LoserVolumeB ? `Lev 75 Volume B (Loser) -${Lev75LoserVolumeB}\n\n` : ''}` +
-                    `${Lev75GainerVolumeT ? `Lev 75 Volume T (Gainer) -${Lev75GainerVolumeT}\n\n` : ''}` +
-                    `${Lev75LoserVolumeT ? `Lev 75 Volume T (Loser) -${Lev75LoserVolumeT}\n\n` : ''}` +
-                    `${Lev50GainerVolumeK ? `Lev 50 Volume K (Gainer) -${Lev50GainerVolumeK}\n\n` : ''}` +
-                    `${Lev50LoserVolumeK ? `Lev 50 Volume K (Loser) -${Lev50LoserVolumeK}\n\n` : ''}` +
-                    `${Lev50GainerVolumeM ? `Lev 50 Volume M (Gainer) -${Lev50GainerVolumeM}\n\n` : ''}` +
-                    `${Lev50LoserVolumeM ? `Lev 50 Volume M (Loser) -${Lev50LoserVolumeM}\n\n` : ''}` +
-                    `${Lev50GainerVolumeB ? `Lev 50 Volume B (Gainer) -${Lev50GainerVolumeB}\n\n` : ''}` +
-                    `${Lev50LoserVolumeB ? `Lev 50 Volume B (Loser) -${Lev50LoserVolumeB}\n\n` : ''}` +
-                    `${Lev50GainerVolumeT ? `Lev 50 Volume T (Gainer) -${Lev50GainerVolumeT}\n\n` : ''}` +
-                    `${Lev50LoserVolumeT ? `Lev 50 Volume T (Loser) -${Lev50LoserVolumeT}\n\n` : ''}` +
-                    `${Lev40GainerVolumeK ? `Lev 40 Volume K (Gainer) -${Lev40GainerVolumeK}\n\n` : ''}` +
-                    `${Lev40LoserVolumeK ? `Lev 40 Volume K (Loser) -${Lev40LoserVolumeK}\n\n` : ''}` +
-                    `${Lev40GainerVolumeM ? `Lev 40 Volume M (Gainer) -${Lev40GainerVolumeM}\n\n` : ''}` +
-                    `${Lev40LoserVolumeM ? `Lev 40 Volume M (Loser) -${Lev40LoserVolumeM}\n\n` : ''}` +
-                    `${Lev40GainerVolumeB ? `Lev 40 Volume B (Gainer) -${Lev40GainerVolumeB}\n\n` : ''}` +
-                    `${Lev40LoserVolumeB ? `Lev 40 Volume B (Loser) -${Lev40LoserVolumeB}\n\n` : ''}` +
-                    `${Lev40GainerVolumeT ? `Lev 40 Volume T (Gainer) -${Lev40GainerVolumeT}\n\n` : ''}` +
-                    `${Lev40LoserVolumeT ? `Lev 40 Volume T (Loser) -${Lev40LoserVolumeT}\n\n` : ''}` +
-                    `${LevLessThan40GainerVolumeK ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume K (Gainer) -${LevLessThan40GainerVolumeK}\n\n` : ''}` +
-                    `${LevLessThan40LoserVolumeK ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume K (Loser) -${LevLessThan40LoserVolumeK}\n\n` : ''}` +
-                    `${LevLessThan40GainerVolumeM ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume M (Gainer) -${LevLessThan40GainerVolumeM}\n\n` : ''}` +
-                    `${LevLessThan40LoserVolumeM ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume M (Loser) -${LevLessThan40LoserVolumeM}\n\n` : ''}` +
-                    `${LevLessThan40GainerVolumeB ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume B (Gainer) -${LevLessThan40GainerVolumeB}\n\n` : ''}` +
-                    `${LevLessThan40LoserVolumeB ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume B (Loser) -${LevLessThan40LoserVolumeB}\n\n` : ''}` +
-                    `${LevLessThan40GainerVolumeT ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume T (Gainer) -${LevLessThan40GainerVolumeT}\n\n` : ''}` +
-                    `${LevLessThan40LoserVolumeT ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 40' : 'Unknown Lev'} Volume T (Loser) -${LevLessThan40LoserVolumeT}\n\n` : ''}`;
+                    `${LevMoreThan50GainerVolumeK ? `Lev > 50 Volume K (Gainer) -${LevMoreThan50GainerVolumeK}\n\n` : ''}` +
+                    `${LevMoreThan50LoserVolumeK ? `Lev > 50 Volume K (Loser) -${LevMoreThan50LoserVolumeK}\n\n` : ''}` +
+                    `${LevMoreThan50GainerVolumeM ? `Lev > 50 Volume M (Gainer) -${LevMoreThan50GainerVolumeM}\n\n` : ''}` +
+                    `${LevMoreThan50LoserVolumeM ? `Lev > 50 Volume M (Loser) -${LevMoreThan50LoserVolumeM}\n\n` : ''}` +
+                    `${LevMoreThan50GainerVolumeB ? `Lev > 50 Volume B (Gainer) -${LevMoreThan50GainerVolumeB}\n\n` : ''}` +
+                    `${LevMoreThan50LoserVolumeB ? `Lev > 50 Volume B (Loser) -${LevMoreThan50LoserVolumeB}\n\n` : ''}` +
+                    `${LevMoreThan50GainerVolumeT ? `Lev > 50 Volume T (Gainer) -${LevMoreThan50GainerVolumeT}\n\n` : ''}` +
+                    `${LevMoreThan50LoserVolumeT ? `Lev > 50 Volume T (Loser) -${LevMoreThan50LoserVolumeT}\n\n` : ''}` +
+                    `${Lev50GainerVolumeK ? `Lev = 50 Volume K (Gainer) -${Lev50GainerVolumeK}\n\n` : ''}` +
+                    `${Lev50LoserVolumeK ? `Lev = 50 Volume K (Loser) -${Lev50LoserVolumeK}\n\n` : ''}` +
+                    `${Lev50GainerVolumeM ? `Lev = 50 Volume M (Gainer) -${Lev50GainerVolumeM}\n\n` : ''}` +
+                    `${Lev50LoserVolumeM ? `Lev = 50 Volume M (Loser) -${Lev50LoserVolumeM}\n\n` : ''}` +
+                    `${Lev50GainerVolumeB ? `Lev = 50 Volume B (Gainer) -${Lev50GainerVolumeB}\n\n` : ''}` +
+                    `${Lev50LoserVolumeB ? `Lev = 50 Volume B (Loser) -${Lev50LoserVolumeB}\n\n` : ''}` +
+                    `${Lev50GainerVolumeT ? `Lev = 50 Volume T (Gainer) -${Lev50GainerVolumeT}\n\n` : ''}` +
+                    `${Lev50LoserVolumeT ? `Lev = 50 Volume T (Loser) -${Lev50LoserVolumeT}\n\n` : ''}` +
+                    `${LevLessThan50GainerVolumeK ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume K (Gainer) -${LevLessThan50GainerVolumeK}\n\n` : ''}` +
+                    `${LevLessThan50LoserVolumeK ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume K (Loser) -${LevLessThan50LoserVolumeK}\n\n` : ''}` +
+                    `${LevLessThan50GainerVolumeM ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume M (Gainer) -${LevLessThan50GainerVolumeM}\n\n` : ''}` +
+                    `${LevLessThan50LoserVolumeM ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume M (Loser) -${LevLessThan50LoserVolumeM}\n\n` : ''}` +
+                    `${LevLessThan50GainerVolumeB ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume B (Gainer) -${LevLessThan50GainerVolumeB}\n\n` : ''}` +
+                    `${LevLessThan50LoserVolumeB ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume B (Loser) -${LevLessThan50LoserVolumeB}\n\n` : ''}` +
+                    `${LevLessThan50GainerVolumeT ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume T (Gainer) -${LevLessThan50GainerVolumeT}\n\n` : ''}` +
+                    `${LevLessThan50LoserVolumeT ? `${isAlreadyCheckedMaxLeverage ? 'Lev < 50' : 'Unknown Lev'} Volume T (Loser) -${LevLessThan50LoserVolumeT}\n\n` : ''}`;
             }
 
             // function analysis_old_version() {
