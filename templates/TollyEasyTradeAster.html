@@ -1521,11 +1521,11 @@
                 let bzCountTrade = formatLargeNumber(positionListSymbolKey['BZUSDT'].countTrade)
                 let bzVolume = formatLargeNumber(positionListSymbolKey['BZUSDT'].volume)
 
-                // Copper
-                let copperPercentChange = parseFloat(positionListSymbolKey['COPPERUSDT'].priceChangePercent).toFixed(2)
-                let copperLastPrice = parseFloat(positionListSymbolKey['COPPERUSDT'].lastPrice).toFixed(0)
-                let copperCountTrade = formatLargeNumber(positionListSymbolKey['COPPERUSDT'].countTrade)
-                let copperVolume = formatLargeNumber(positionListSymbolKey['COPPERUSDT'].volume)
+                // // Copper
+                // let copperPercentChange = parseFloat(positionListSymbolKey['COPPERUSDT'].priceChangePercent).toFixed(2)
+                // let copperLastPrice = parseFloat(positionListSymbolKey['COPPERUSDT'].lastPrice).toFixed(0)
+                // let copperCountTrade = formatLargeNumber(positionListSymbolKey['COPPERUSDT'].countTrade)
+                // let copperVolume = formatLargeNumber(positionListSymbolKey['COPPERUSDT'].volume)
 
                 // Platinum - XPT
                 let xptPercentChange = parseFloat(positionListSymbolKey['XPTUSDT'].priceChangePercent).toFixed(2)
@@ -1535,7 +1535,7 @@
 
                 let line1 = `BTC ${btcPercentChange}% | ${btcLastPrice} | (C - ${btcCountTrade} / V - ${btcVolume}) | BZ ${bzPercentChange}% | ${bzLastPrice} | (C - ${bzCountTrade} / V - ${bzVolume})`
                 let line2 = `PAXG ${paxgPercentChange}% | ${paxgLastPrice} | (C - ${paxgCountTrade} / V - ${paxgVolume}) | XAG ${xagPercentChange}% | ${xagLastPrice} | (C - ${xagCountTrade} / V - ${xagVolume})`
-                let line3 = `COPPER ${copperPercentChange}% | ${copperLastPrice} | (C - ${copperCountTrade} / V - ${copperVolume}) | XPT ${xptPercentChange}% | ${xptLastPrice} | (C - ${xptCountTrade} / V - ${xptVolume})`
+                let line3 = `XPT ${xptPercentChange}% | ${xptLastPrice} | (C - ${xptCountTrade} / V - ${xptVolume})`
 
                 $("#header_price").val(`${line1}\n${line2}\n${line3}`)
                 refreshTable()
