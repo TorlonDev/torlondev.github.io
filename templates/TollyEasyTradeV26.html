@@ -397,7 +397,7 @@
                                 exportOptions: {
                                     columns: [0, /*1, 2,*/ 3, 4, 6, 7, 8]
                                 },
-                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString().replaceAll(':', '-')}${counting_oldday_csv ? ` - ${counting_oldday_csv_str}D` : ''}${current_oldday_filename_csv ? ` - ${current_oldday_filename_csv}` : ''}`
+                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString("th-TH").replaceAll(':', '-')}${counting_oldday_csv ? ` - ${counting_oldday_csv_str}D` : ''}${current_oldday_filename_csv ? ` - ${current_oldday_filename_csv}` : ''}`
                             },
                             {
                                 extend: 'csv',
@@ -407,7 +407,7 @@
                                 exportOptions: {
                                     columns: [0, 3, 4, 6, 7, 8]
                                 },
-                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString().replaceAll(':', '-')}${counting_oldday_csv ? ` - ${counting_oldday_csv_str}D` : ''}${current_oldday_filename_csv ? ` - ${current_oldday_filename_csv}` : ''}`
+                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString("th-TH").replaceAll(':', '-')}${counting_oldday_csv ? ` - ${counting_oldday_csv_str}D` : ''}${current_oldday_filename_csv ? ` - ${current_oldday_filename_csv}` : ''}`
                             },
                             {
                                 extend: 'excel',
@@ -415,14 +415,14 @@
                                 exportOptions: {
                                     columns: [0, 1, 2, 3]
                                 },
-                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString().replaceAll(':', '-')}`
+                                title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString("th-TH").replaceAll(':', '-')}`
                             },
                             // {
                             //     extend: 'copy',
                             //     exportOptions: {
                             //         columns: [0, 1, 2, 3, 4]
                             //     },
-                            //     title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString().replaceAll(':', '-')}`
+                            //     title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString("th-TH").replaceAll(':', '-')}`
                             // },
                             //'print'
                             // {
@@ -431,7 +431,7 @@
                             //     exportOptions: { // not work for custom action
                             //         columns: [0, 3, 6, 7],
                             //     },
-                            //     title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString().replaceAll(':', '-')} Order-Change`,
+                            //     title: `${new Date().getFullYear() + '-' + currentMonth + '-' + currentDate + ' ' + new Date().toLocaleTimeString("th-TH").replaceAll(':', '-')} Order-Change`,
 
                             //     // // // Override by use custom action
                             //     // action: function (e, dt, button, config) {
