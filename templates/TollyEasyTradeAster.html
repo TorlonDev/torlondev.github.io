@@ -69,21 +69,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     <script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.print.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"
-        integrity="sha512-a+SUDuwNzXDvz4XrIcXHuCf089/iJAoN4lmrXJg18XnduKK6YlDHNRalv4yd1N40OKI80tFidF+rqTFKGPoWFQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.15.0/ethers.umd.min.js"></script>
 </head>
 
 <body>
     <center>
-        <h2>Tolly Binance Future Easy Trade V2026-11-16.</h2>
+        <h2>Tolly Aster DEX Future Easy Trade V2026-11-16.</h2>
         <h3 id="clock_time">00:00:00</h3>
         <input type="text" id="client_public_ip" value="0.0.0.0" /><br /><br />
         <a target="_blank" style="color: yellow;"
             href="https://www.binance.com/en/support/announcement/list/48">binance.com/en/support/announcement/list/48</a><br /><br />
-        Binance API Key : <input id="binance_api_key" type="text" style="width: 40%;"
+        Aster Main Wallet Address : <input id="aster_api_key" type="text" style="width: 40%;"
             value="" /><br /><br />
-        Binance Secret Key : <input id="binance_api_secret_key" type="password" style="width: 40%;"
+        Aster Agent Wallet Private Key : <input id="aster_api_secret_key" type="password" style="width: 40%;"
             value="" /><br /><br />
         Available Balance: <span id="available_balance">-</span>&nbsp;USDT&nbsp;<button
             onclick="checkAvailableBalanceAndExistPosition(() => { checkExchangeInfo(() => {checkPercentMarket(() => { refreshTable()})}) })">Check
@@ -338,23 +336,81 @@
     </script>
 
     <script type="text/javascript">
-        const binance_api_url = "https://fapi.binance.com"
+        const aster_api_url = "https://fapi.asterdex.com"
+        const asterSignatureDomain = {
+            name: "AsterSignTransaction",
+            version: "1",
+            chainId: 1666,
+            verifyingContract: "0x0000000000000000000000000000000000000000"
+        }
+        const asterSignatureTypes = {
+            Message: [{ name: "msg", type: "string" }]
+        }
+        let lastAsterNonce = 0n
 
-        $.ajaxPrefilter(function (options, originalOptions, jqXHR) {
-            if (options.url.indexOf(binance_api_url) === 0) {
-                jqXHR.setRequestHeader("X-MBX-APIKEY", $('#binance_api_key').val())
+        function createAsterNonce() {
+            const now = BigInt(Date.now()) * 1000n
+            lastAsterNonce = now > lastAsterNonce
+                ? now
+                : lastAsterNonce + 1n
+            return lastAsterNonce.toString()
+        }
+
+        async function createAsterV3SignedUrl(endpoint, endpointParams = {}) {
+            const user = $('#aster_api_key').val().trim()
+            const privateKey = $('#aster_api_secret_key').val().trim()
+
+            if (!ethers.isAddress(user)) {
+                throw new Error("Invalid Aster Main Wallet Address")
             }
-        })
+            if (!privateKey) {
+                throw new Error("Enter the Aster Agent Wallet private key")
+            }
 
-        function binanceSignatureSign(qs) {
-            $.ajaxSetup({
-                contentType: "application/json; charset=utf-8",
+            const wallet = new ethers.Wallet(privateKey)
+            const params = new URLSearchParams()
+            Object.entries(endpointParams).forEach(([name, value]) => {
+                params.append(name, String(value))
             })
+            params.append("nonce", createAsterNonce())
+            params.append("user", user)
+            params.append("signer", wallet.address)
 
-            // CryptoJS.createHmac('sha256', apiSecret).update(qs).digest('hex');
-            const signature = CryptoJS.HmacSHA256(qs, $('#binance_api_secret_key').val())//.digest('hex')
+            const message = params.toString()
+            const signature = await wallet.signTypedData(
+                asterSignatureDomain,
+                asterSignatureTypes,
+                { msg: message }
+            )
 
-            return signature
+            return `${aster_api_url}${endpoint}?${message}&signature=${encodeURIComponent(signature)}`
+        }
+
+        async function asterV3Request(endpoint, endpointParams = {}, method = "GET") {
+            const signedUrl = await createAsterV3SignedUrl(endpoint, endpointParams)
+            const response = await fetch(signedUrl, { method })
+            const responseText = await response.text()
+            let responseData
+
+            try {
+                responseData = JSON.parse(responseText)
+            } catch {
+                responseData = responseText
+            }
+
+            if (!response.ok || (
+                responseData &&
+                !Array.isArray(responseData) &&
+                Number(responseData.code) < 0 &&
+                Number(responseData.code) !== -4046
+            )) {
+                const message = responseData && responseData.msg
+                    ? responseData.msg
+                    : `HTTP ${response.status}: ${responseText}`
+                throw new Error(message)
+            }
+
+            return responseData
         }
 
         const arr_no_trade = [
@@ -545,7 +601,7 @@
 
             $.ajax({
                 type: 'GET',
-                url: `${binance_api_url}/fapi/v1/exchangeInfo`,
+                url: `${aster_api_url}/fapi/v1/exchangeInfo`,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     const { symbols = [] } = result
@@ -613,8 +669,8 @@
                     cb()
                 },
                 error: function (err) {
-                    alert("error - cannot connect binance api - exchangeInfo")
-                    console.log("error - cannot connect binance api - exchangeInfo")
+                    alert("error - cannot connect Aster API - exchangeInfo")
+                    console.log("error - cannot connect Aster API - exchangeInfo")
                     console.log(err)
                     closeModal()
                 }
@@ -626,7 +682,7 @@
 
             $.ajax({
                 type: 'GET',
-                url: `${binance_api_url}/fapi/v1/ticker/24hr`, // Not Validate Delist
+                url: `${aster_api_url}/fapi/v1/ticker/24hr`, // Not Validate Delist
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     // console.log(result)
@@ -649,292 +705,190 @@
                     }
                 },
                 error: function (err) {
-                    alert("error - cannot connect binance api - ticker 24hr")
-                    console.log("error - cannot connect binance api - ticker 24hr")
+                    alert("error - cannot connect Aster API - ticker 24hr")
+                    console.log("error - cannot connect Aster API - ticker 24hr")
                     console.log(err)
                 }
             })
         }
 
-        function checkAvailableBalanceAndExistPosition(cb = () => { }) {
-            const endPoint = `/fapi/v2/account?`
-            const ts = Date.now()
-            const qs = `recvWindow=10000&timestamp=${ts}`
-
+        async function checkAvailableBalanceAndExistPosition(cb = () => { }) {
             openModal('Checking Balance...')
-            $.ajax({
-                type: 'GET',
-                url: `${binance_api_url}${endPoint}${qs}&signature=${binanceSignatureSign(qs)}`,
-                success: function (result) {
-                    const { availableBalance = undefined, positions = [], } = result
 
-                    if (availableBalance === undefined) {
-                        alert("Fail to get Available Balance")
-                        $('#available_balance').html('-')
-                        return;
-                    }
+            let result
+            try {
+                result = await asterV3Request("/fapi/v3/account")
+            } catch (error) {
+                console.error("Error get Available Balance", error)
+                alert(error.message || "Error get Available Balance")
+                closeModal()
+                return
+            }
 
-                    $('#available_balance').html(`<span style="color:${availableBalance > 0 ? 'lime' : 'red'};">${+availableBalance}</span>`)
-                    isAlreadyCheckedBalance = true
+            const { availableBalance = undefined, positions = [] } = result
+            if (availableBalance === undefined) {
+                alert("Fail to get Available Balance")
+                $('#available_balance').html('-')
+                closeModal()
+                return
+            }
 
-                    for (let i = 0; i < positions.length; i++) {
-                        const {
-                            symbol = "USDT", positionSide = "LONG",
-                            isolated = false, leverage = "20",
-                            entryPrice = "0.0", positionAmt = "0.0", unrealizedProfit = "0.00000000",
-                        } = positions[i]
+            $('#available_balance').html(`<span style="color:${availableBalance > 0 ? 'lime' : 'red'};">${+availableBalance}</span>`)
+            isAlreadyCheckedBalance = true
 
-                        if (!(symbol in positionListSymbolKey)) {
-                            continue
-                        }
-
-                        positionListSymbolKey[symbol] = {
-                            ...positionListSymbolKey[symbol],
-                            marginType: isolated ? 'ISOLATED' : 'CROSS',
-                            leverage
-                        }
-
-                        if (positionSide === "LONG" && entryPrice != 0) {
-                            positionListSymbolKey[symbol].existLong = true
-                            positionListSymbolKey[symbol].positionAmtLong = positionAmt
-                            positionListSymbolKey[symbol].unrealizedProfitLong = unrealizedProfit
-                        }
-
-                        if (positionSide === "SHORT" && entryPrice != 0) {
-                            positionListSymbolKey[symbol].existShort = true
-                            positionListSymbolKey[symbol].positionAmtShort = positionAmt
-                            positionListSymbolKey[symbol].unrealizedProfitShort = unrealizedProfit
-                        }
-                    }
-
-
-                    const endPointCheckMaxLeverage = `/fapi/v1/leverageBracket?`
-                    const ts2 = Date.now()
-                    const qs2 = `recvWindow=10000&timestamp=${ts2}`
-
-                    openModal('Checking Max Leverage...')
-                    $.ajax({
-                        type: 'GET',
-                        url: `${binance_api_url}${endPointCheckMaxLeverage}${qs2}&signature=${binanceSignatureSign(qs2)}`,
-                        success: function (result) {
-                            // console.log(result)
-                            // {symbol: 'AGIXUSDT', brackets: Array(7)}
-                            // brackets: [...]
-                            // brackets[0] -> {bracket: 1, initialLeverage: 25, notionalCap: 5000, notionalFloor: 0, maintMarginRatio: 0.02, …}
-
-                            for (let i = 0; i < result.length; i++) {
-                                if (result[i].symbol in positionListSymbolKey) {
-                                    positionListSymbolKey[result[i].symbol].maxLeverage = result[i].brackets[0].initialLeverage
-                                    // console.log(result[i].symbol, result[i].brackets[0].initialLeverage)
-                                }
-                            }
-
-                            isAlreadyCheckedMaxLeverage = true
-
-                            closeModal()
-                        },
-                        error: function (err) {
-                            console.log("Error get Max Leverage (Leverage Bracket)")
-                            console.log(err)
-
-                            if ('msg' in err.responseJSON) {
-                                alert(err.responseJSON.msg)
-                            } else {
-                                alert("Error get Max Leverage (Leverage Bracket)")
-                            }
-
-                            openModal('Error get Max Leverage (Leverage Bracket)')
-                        }
-                    });
-
-                    cb()
-                },
-                error: function (err) {
-                    console.log("Error get Available Balance")
-                    console.log(err)
-
-                    if ('msg' in err.responseJSON) {
-                        alert(err.responseJSON.msg)
-                    } else {
-                        alert("Error get Available Balance")
-                    }
-
-                    closeModal()
+            for (const {
+                symbol = "USDT", positionSide = "LONG", isolated = false,
+                leverage = "20", entryPrice = "0.0", positionAmt = "0.0",
+                unrealizedProfit = "0.00000000",
+            } of positions) {
+                if (!(symbol in positionListSymbolKey)) {
+                    continue
                 }
-            });
+
+                positionListSymbolKey[symbol] = {
+                    ...positionListSymbolKey[symbol],
+                    marginType: isolated ? 'ISOLATED' : 'CROSS',
+                    leverage
+                }
+
+                if (positionSide === "LONG" && entryPrice != 0) {
+                    positionListSymbolKey[symbol].existLong = true
+                    positionListSymbolKey[symbol].positionAmtLong = positionAmt
+                    positionListSymbolKey[symbol].unrealizedProfitLong = unrealizedProfit
+                }
+
+                if (positionSide === "SHORT" && entryPrice != 0) {
+                    positionListSymbolKey[symbol].existShort = true
+                    positionListSymbolKey[symbol].positionAmtShort = positionAmt
+                    positionListSymbolKey[symbol].unrealizedProfitShort = unrealizedProfit
+                }
+            }
+
+            openModal('Checking Max Leverage...')
+            try {
+                const leverageBrackets = await asterV3Request("/fapi/v3/leverageBrackets")
+                for (const { symbol, brackets = [] } of leverageBrackets) {
+                    if (symbol in positionListSymbolKey && brackets.length > 0) {
+                        positionListSymbolKey[symbol].maxLeverage = brackets[0].initialLeverage
+                    }
+                }
+                isAlreadyCheckedMaxLeverage = true
+                closeModal()
+                cb()
+            } catch (error) {
+                console.error("Error get Max Leverage (Leverage Bracket)", error)
+                alert(error.message || "Error get Max Leverage (Leverage Bracket)")
+                openModal('Error get Max Leverage (Leverage Bracket)')
+            }
         }
 
-        function closeOrderAndPosition(symbol, cb = () => { }) {
+        async function closeOrderAndPosition(symbol, cb = () => { }) {
             openModal(symbol + ": Closing Order")
 
-            const endpoint = "/fapi/v1/allOpenOrders?" //type Delete
-            const ts = Date.now()
-            const qs = `symbol=${encodeURIComponent(symbol)}&recvWindow=10000&timestamp=${ts}`
+            try {
+                await asterV3Request(
+                    "/fapi/v3/allOpenOrders",
+                    { symbol },
+                    "DELETE"
+                )
+                openModal(symbol + ": Closed All Order Success")
 
-            $.ajax({
-                type: 'DELETE',
-                url: `${binance_api_url}${endpoint}${qs}&signature=${binanceSignatureSign(qs)}`,
-                success: function (result) {
+                const { positionAmtLong, positionAmtShort } = positionListSymbolKey[symbol]
+                const batchClosePosition = []
 
-                    const endpointAlgo = "/fapi/v1/algoOpenOrders?"
-                    const ts2 = Date.now()
-                    const qs2 = `symbol=${encodeURIComponent(symbol)}&timestamp=${ts}`
-
-                    $.ajax({
-                        type: 'DELETE',
-                        url: `${binance_api_url}${endpointAlgo}${qs2}&signature=${binanceSignatureSign(qs2)}`,
-                        success: function (result) {
-                            openModal(symbol + ": Closed All Order Success")
-
-                            const { positionAmtLong, positionAmtShort } = positionListSymbolKey[symbol]
-
-                            const batchClosePosition = [
-                                {
-                                    "symbol": symbol,
-                                    "side": "SELL",
-                                    "positionSide": "LONG",
-                                    "type": "MARKET",
-                                    "quantity": `${positionAmtLong}`.replaceAll('-', ''),
-                                },
-                                {
-                                    "symbol": symbol,
-                                    "side": "BUY",
-                                    "positionSide": "SHORT",
-                                    "type": "MARKET",
-                                    "quantity": `${positionAmtShort}`.replaceAll('-', ''),
-                                }
-                            ]
-
-                            const encodeClosePosition = encodeURIComponent(JSON.stringify(batchClosePosition))
-
-                            const endpoint2 = "/fapi/v1/batchOrders?"
-                            const ts6 = Date.now()
-                            const qs6 = `batchOrders=${encodeClosePosition}&recvWindow=10000&timestamp=${ts6}`
-
-                            openModal(symbol + ": Closing Position")
-                            $.ajax({
-                                type: 'POST',
-                                url: `${binance_api_url}${endpoint2}${qs6}&signature=${binanceSignatureSign(qs6)}`,
-                                success: function (result) {
-                                    openModal(symbol + ": Closed Position Success")
-
-                                    positionListSymbolKey[symbol].existLong = false
-                                    positionListSymbolKey[symbol].existShort = false
-                                    positionListSymbolKey[symbol].positionAmtLong = "0.0"
-                                    positionListSymbolKey[symbol].positionAmtShort = "0.0"
-
-                                    $(`#close_order_${symbol}`).css('display', 'none')
-
-                                    closeModal()
-                                    cb()
-                                },
-                                error: function (err) {
-                                    console.log(err)
-
-                                    if ('msg' in err.responseJSON) {
-                                        alert(symbol + ": " + err.responseJSON.msg)
-                                    } else {
-                                        alert("Error Close Position " + symbol)
-                                    }
-                                }
-                            });
-
-                        },
-                        error: function (err) {
-                            if ('msg' in err.responseJSON) {
-                                alert(symbol + ": " + err.responseJSON.msg)
-                            } else {
-                                alert("Error Close All Algo Order " + symbol)
-                            }
-                        }
+                if (positionAmtLong) {
+                    batchClosePosition.push({
+                        symbol,
+                        side: "SELL",
+                        positionSide: "LONG",
+                        type: "MARKET",
+                        quantity: `${positionAmtLong}`.replaceAll('-', ''),
                     })
-                },
-                error: function (err) {
-                    console.log(err)
+                }
 
-                    if ('msg' in err.responseJSON) {
-                        alert(symbol + ": " + err.responseJSON.msg)
-                    } else {
-                        alert("Error Close All Basic Order " + symbol)
+                if (positionAmtShort) {
+                    batchClosePosition.push({
+                        symbol,
+                        side: "BUY",
+                        positionSide: "SHORT",
+                        type: "MARKET",
+                        quantity: `${positionAmtShort}`.replaceAll('-', ''),
+                    })
+                }
+
+                if (batchClosePosition.length > 0) {
+                    openModal(symbol + ": Closing Position")
+                    const responseData = await asterV3Request(
+                        "/fapi/v3/batchOrders",
+                        { batchOrders: JSON.stringify(batchClosePosition) },
+                        "POST"
+                    )
+                    const orderFailures = Array.isArray(responseData)
+                        ? responseData.filter(order => order && Number(order.code) < 0)
+                        : []
+                    if (orderFailures.length > 0) {
+                        throw new Error(JSON.stringify(orderFailures))
                     }
                 }
-            });
+
+                openModal(symbol + ": Closed Position Success")
+                positionListSymbolKey[symbol].existLong = false
+                positionListSymbolKey[symbol].existShort = false
+                positionListSymbolKey[symbol].positionAmtLong = "0.0"
+                positionListSymbolKey[symbol].positionAmtShort = "0.0"
+                $(`#close_order_${symbol}`).css('display', 'none')
+                closeModal()
+                cb()
+            } catch (error) {
+                console.error("Error closing orders or position for " + symbol, error)
+                alert(symbol + ": " + error.message)
+                closeModal()
+            }
         }
 
-        function setMarginType(symbol, marginType = 'ISOLATED', cb = () => { }) {
+        async function setMarginType(symbol, marginType = 'ISOLATED', cb = () => { }) {
             openModal(symbol + ": " + 'Changing Margin Type to ' + marginType)
 
-            const endPoint1 = '/fapi/v1/marginType?'
-            const ts1 = Date.now()
-            const qs1 = `symbol=${encodeURIComponent(symbol)}&marginType=${marginType}&timestamp=${ts1}`
-
-            $.ajax({
-                type: 'POST',
-                url: `${binance_api_url}${endPoint1}${qs1}&signature=${binanceSignatureSign(qs1)}`,
-                success: function (result) {
+            try {
+                await asterV3Request('/fapi/v3/marginType', { symbol, marginType }, 'POST')
+                positionListSymbolKey[symbol].marginType = marginType
+                closeModal()
+                cb()
+            } catch (error) {
+                if (error.message.includes("No need to change margin type")) {
                     positionListSymbolKey[symbol].marginType = marginType
                     closeModal()
                     cb()
-                },
-                error: function (err) {
-                    // console.log(err)
-                    // {"code":-4046,"msg":"No need to change margin type."}
-                    if ('msg' in err.responseJSON) {
-                        openModal(symbol + ": " + err.responseJSON.msg)
-                        positionListSymbolKey[symbol].marginType = marginType
-                        closeModal()
-                        cb()
-                    } else {
-                        console.log("Error Changing Margin Type for " + symbol)
-                        console.log(err)
-                        alert("Error Changing Margin Type for " + symbol)
-                    }
+                    return
                 }
-            })
+                console.error("Error Changing Margin Type for " + symbol, error)
+                alert("Error Changing Margin Type for " + symbol + ": " + error.message)
+                closeModal()
+            }
         }
 
-        function setLeverage(symbol, leverage = '50', cb = () => { }) {
-
+        async function setLeverage(symbol, leverage = '50', cb = () => { }) {
             if (+leverage <= 0) {
                 alert("Leverage <= 0: " + leverage)
                 return
             }
 
             openModal(symbol + ": " + 'Adjust Leverage ... ' + leverage + 'x')
-
-            const endPoint2 = '/fapi/v1/leverage?'
-            const ts2 = Date.now()
-            const qs2 = `symbol=${encodeURIComponent(symbol)}&leverage=${leverage}&timestamp=${ts2}`
-
-            $.ajax({
-                type: 'POST',
-                url: `${binance_api_url}${endPoint2}${qs2}&signature=${binanceSignatureSign(qs2)}`,
-                success: function (result) {
-                    positionListSymbolKey[symbol].leverage = leverage
+            try {
+                await asterV3Request('/fapi/v3/leverage', { symbol, leverage }, 'POST')
+                positionListSymbolKey[symbol].leverage = leverage
+                closeModal()
+                cb()
+            } catch (error) {
+                if (error.message.includes('is not valid')) {
+                    const fallbackLeverage = positionListSymbolKey[symbol].maxLeverage || `${(+leverage - 10)}`
                     closeModal()
-                    cb()
-                },
-                error: function (err) {
-                    // console.log(err)
-                    // leverage not suppose {"code":-4028,"msg":"Leverage 50 is not valid"}
-
-                    if ('msg' in err.responseJSON) {
-
-                        if (`${err.responseJSON.msg}`.includes('is not valid')) {
-                            // setLeverage(symbol, `${(+leverage - 10)}`, cb)
-                            setLeverage(symbol, `${positionListSymbolKey[symbol].maxLeverage || `${(+leverage - 10)}`}`, cb)
-                            return
-                        }
-
-                        openModal(symbol + ": " + err.responseJSON.msg)
-                    } else {
-                        console.log("Error Adjust Leverage for " + symbol)
-                        console.log(err)
-                        alert("Error Adjust Leverage for " + symbol)
-                    }
+                    return setLeverage(symbol, `${fallbackLeverage}`, cb)
                 }
-            });
-
+                console.error("Error Adjust Leverage for " + symbol, error)
+                alert("Error Adjust Leverage for " + symbol + ": " + error.message)
+                closeModal()
+            }
         }
 
         function trade(symbol) {
@@ -943,7 +897,7 @@
             closeOrderAndPosition(symbol, () => {
                 setMarginType(symbol, 'CROSSED', () => {
                     setLeverage(symbol, $('#auto_leverage').val(), () => {
-                        checkPercentMarket(() => {
+                        checkPercentMarket(async () => {
 
                             openModal(symbol + ": Trading Start")
 
@@ -1024,15 +978,23 @@
                                 },
                             ]
 
-                            const encodeOpenPosition = encodeURIComponent(JSON.stringify(batchOpenPosition))
-                            const endpoint3 = "/fapi/v1/batchOrders?"
-                            const ts3 = Date.now()
-                            const qs3 = `batchOrders=${encodeOpenPosition}&recvWindow=10000&timestamp=${ts3}`
+                            let signedOpenPositionUrl
+                            try {
+                                signedOpenPositionUrl = await createAsterV3SignedUrl(
+                                    "/fapi/v3/batchOrders",
+                                    { batchOrders: JSON.stringify(batchOpenPosition) }
+                                )
+                            } catch (error) {
+                                console.error("Unable to sign Aster batch order request", error)
+                                alert("Unable to sign Aster batch order request: " + error.message)
+                                closeModal()
+                                return
+                            }
 
                             $.ajax({
                                 type: 'POST',
-                                url: `${binance_api_url}${endpoint3}${qs3}&signature=${binanceSignatureSign(qs3)}`,
-                                success: function (result) {
+                                url: signedOpenPositionUrl,
+                                success: async function (result) {
                                     // console.log(result)
 
                                     /** 
@@ -1127,7 +1089,6 @@
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endpoint3}${qs4}&signature=${binanceSignatureSign(qs4)}`,
                                             //     success: function (result) {
                                             //         // console.log(result)
 
@@ -1175,7 +1136,7 @@
                                             //     }
                                             // })
 
-                                            const endPointAlgoOrder = '/fapi/v1/algoOrder?'
+                                            const endPointAlgoOrder = '/fapi/v3/algoOrder'
 
                                             // const ts4 = Date.now()
                                             // // const qs4 = `symbol=${encodeURIComponent(symbol)}&timestamp=${ts4}&algoType=CONDITIONAL&side=BUY&positionSide=SHORT&type=STOP_MARKET&quantity=${quantity}&triggerPrice=${priceForStopLossShort}&stopPrice=${priceForStopLossShort}&workingType=MARK_PRICE`
@@ -1184,7 +1145,6 @@
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endPointAlgoOrder}${qs4}&signature=${binanceSignatureSign(qs4)}`,
                                             //     success: function (result) {
 
                                             //     },
@@ -1206,7 +1166,6 @@
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endPointAlgoOrder}${qs5}&signature=${binanceSignatureSign(qs5)}`,
                                             //     success: function (result) {
 
                                             //     },
@@ -1229,7 +1188,6 @@
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endPointAlgoOrder}${qs6}&signature=${binanceSignatureSign(qs6)}`,
                                             //     success: function (result) {
 
                                             //     },
@@ -1252,7 +1210,6 @@
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endPointAlgoOrder}${qs7}&signature=${binanceSignatureSign(qs7)}`,
                                             //     success: function (result) {
 
                                             //     },
@@ -1364,7 +1321,7 @@
                                             // }
 
                                             const orderObj = {
-                                                qsStopLossShort: `symbol=${encodeURIComponent(symbol)}&timestamp=${Date.now()}&${new URLSearchParams({
+                                                qsStopLossShort: {
                                                     algoType: 'CONDITIONAL',
                                                     side: 'BUY',
                                                     positionSide: 'SHORT',
@@ -1373,7 +1330,7 @@
                                                     triggerPrice: `${priceForStopLossShort}`,
                                                     stopPrice: `${priceForStopLossShort}`,
                                                     workingType: 'MARK_PRICE',
-                                                })}`,
+                                                },
                                                 // qsStopLossLong: `symbol=${encodeURIComponent(symbol)}&timestamp=${Date.now()}&${new URLSearchParams({
                                                 //     algoType: 'CONDITIONAL',
                                                 //     side: 'SELL',
@@ -1397,7 +1354,7 @@
                                                 //     callbackRate: percentCbR1, // 9.9
                                                 //     workingType: 'MARK_PRICE',
                                                 // })}`,
-                                                qsTSAct1ShortCbR1: `symbol=${encodeURIComponent(symbol)}&timestamp=${Date.now()}&${new URLSearchParams({
+                                                qsTSAct1ShortCbR1: {
                                                     algoType: 'CONDITIONAL',
                                                     side: 'BUY',
                                                     positionSide: 'SHORT',
@@ -1408,7 +1365,7 @@
                                                     // callbackRate: percentCbR1, // 9.9
                                                     callbackRate: 0.1,
                                                     workingType: 'MARK_PRICE',
-                                                })}`,
+                                                },
                                                 // qsTSAct1LongCbR2: `symbol=${encodeURIComponent(symbol)}&timestamp=${Date.now()}&${new URLSearchParams({
                                                 //     algoType: 'CONDITIONAL',
                                                 //     side: 'SELL',
@@ -1429,7 +1386,7 @@
                                                 //     callbackRate: percentCbR2, // 4.9
                                                 //     workingType: 'MARK_PRICE',
                                                 // })}`,
-                                                qsTSAct1ShortCbR2: `symbol=${encodeURIComponent(symbol)}&timestamp=${Date.now()}&${new URLSearchParams({
+                                                qsTSAct1ShortCbR2: {
                                                     algoType: 'CONDITIONAL',
                                                     side: 'BUY',
                                                     positionSide: 'SHORT',
@@ -1438,7 +1395,7 @@
                                                     activatePrice: `${priceForAct1Short}`,
                                                     callbackRate: 4, //percentAct1,
                                                     workingType: 'MARK_PRICE',
-                                                })}`,
+                                                },
                                             }
 
                                             // console.log(orderObj)
@@ -1446,30 +1403,21 @@
                                             $(`#close_order_${symbol}`).css('display', 'block')
 
                                             for (const keyOrderObj in orderObj) {
-                                                const qs = orderObj[keyOrderObj]
-                                                // console.log(qs)
-
-                                                $.ajax({
-                                                    type: 'POST',
-                                                    url: `${binance_api_url}${endPointAlgoOrder}${qs}&signature=${binanceSignatureSign(qs)}`,
-                                                    success: function (result) {
-
-                                                    },
-                                                    error: function (err) {
-                                                        closeOrderAndPosition(symbol)
-                                                        if ('msg' in err.responseJSON) {
-                                                            alert(symbol + ": " + err.responseJSON.msg)
-                                                        } else {
-                                                            alert(`Error Algo Order (${keyOrderObj}) ` + symbol)
-                                                            alert(err)
-                                                        }
-                                                    }
-                                                })
+                                                try {
+                                                    await asterV3Request(
+                                                        endPointAlgoOrder,
+                                                        { symbol, ...orderObj[keyOrderObj] },
+                                                        'POST'
+                                                    )
+                                                } catch (error) {
+                                                    await closeOrderAndPosition(symbol)
+                                                    alert(`Error Algo Order (${keyOrderObj}) ${symbol}: ${error.message}`)
+                                                    return
+                                                }
                                             }
 
                                             // $.ajax({
                                             //     type: 'POST',
-                                            //     url: `${binance_api_url}${endPointAlgoOrder}${qsStopLossShort}&signature=${binanceSignatureSign(qsStopLossShort)}`,
                                             //     success: function (result) {
 
                                             //     },
