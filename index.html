@@ -226,7 +226,7 @@
       setTheme(theme)
     }
 
-    const languageList = ['EN', 'TH', 'CN', 'JP']
+    const languageList = ['EN', 'TH', 'CN', 'JP', 'KR']
     let language = localStorage.getItem('LANGUAGE')
 
     if (!language) {
@@ -245,26 +245,26 @@
     localStorage.setItem('LANGUAGE', language)
 
     const lang = {
-      'undefined': { EN: 'Not Found.', TH: 'ไม่พบ', CN: '未找到。', JP: '見つかりません。' },
-      not_found: { EN: 'Not Found.', TH: 'ไม่พบ', CN: '未找到。', JP: '見つかりません。' },
-      coming_soon: { EN: 'Coming Soon.', TH: 'พบกันเร็วๆนี้', CN: '即将推出。', JP: 'もうすぐ公開。' },
-      hello_world: { EN: 'Hello World.', TH: 'สวัสดีชาวโลก', CN: '你好世界，', JP: 'こんにちは、世界。' },
-      i_am_developer: { EN: 'I am developer.', TH: 'ผมคือนักพัฒนา', CN: '我是开发人员、', JP: '私はデベロッパーです。' },
-      i_am_cool: { EN: 'I am cool.', TH: 'ผมเป็นคนเท่ห์', CN: '我很酷。', JP: '私はクールです。' },
-      i_am_single: { EN: 'I am single.', TH: 'ผมเป็นคนโสด', CN: '我单身。', JP: '私はシングルです。' },
-      i_love_coding: { EN: 'I love coding.', TH: 'ผมรักการเขียนโค้ด', CN: '我喜欢编码。', JP: '私はコーディングが好きです。' },
-      i_am_trader: { EN: 'I am trader.', TH: 'ผมเป็นเทรดเดอร์', CN: '我是交易员、', JP: '私はトレーダーです。' },
-      i_love_trading: { EN: 'I love trading.', TH: 'ผมชอบการเทรด', CN: '我喜欢交易。', JP: '私はトレーディングが好きです。' },
-      new_ver_developing: { EN: 'New Version is Developing.', TH: 'เว็บไซต์เวอร์ชันใหม่อยู่ระหว่างการพัฒนา', CN: '新版本正在开发中。', JP: '新しいバージョンが開発中です。' },
-      back_to_top: { EN: 'Scroll up to top.', TH: 'เลื่อนขึ้นด้านบน', CN: '回到顶部。', JP: 'トップに戻る。' },
-      add_to_home: { EN: 'Install mobile app.', TH: 'ติดตั้ง แอพมือถือ', CN: '安装移动应用程序。', JP: 'モバイルアプリをインストールする。' },
-      home: { EN: 'Home', TH: 'หน้าแรก', CN: '主页', JP: 'ホーム' },
-      cv: { EN: 'CV', TH: 'ซีวี', CN: '简历', JP: 'シーブイ' },
-      autobiography: { EN: 'Autobiography', TH: 'อัตชีวประวัติ', CN: '自传', JP: 'じでんき' },
-      blogs: { EN: 'Blogs', TH: 'บล็อก', CN: '博客', JP: 'ブログ' },
-      life: { EN: 'Life', TH: 'ชีวิต', CN: '生活', JP: '生活' },
-      time_machine: { EN: 'Time Machine', TH: 'ไทม์ แมชชีน', CN: '时光机器', JP: 'タイムマシン' },
-      projects: { EN: 'Projects', TH: 'โปรเจค', CN: '项目', JP: 'プロジェクト' },
+      'undefined': { EN: 'Not Found.', TH: 'ไม่พบ', CN: '未找到。', JP: '見つかりません。', KR: '찾을 수 없습니다.' },
+      not_found: { EN: 'Not Found.', TH: 'ไม่พบ', CN: '未找到。', JP: '見つかりません。', KR: '찾을 수 없습니다.' },
+      coming_soon: { EN: 'Coming Soon.', TH: 'พบกันเร็วๆนี้', CN: '即将推出。', JP: 'もうすぐ公開。', KR: '곧 공개됩니다.' },
+      hello_world: { EN: 'Hello World.', TH: 'สวัสดีชาวโลก', CN: '你好世界，', JP: 'こんにちは、世界。', KR: '안녕하세요, 세계!' },
+      i_am_developer: { EN: 'I am developer.', TH: 'ผมคือนักพัฒนา', CN: '我是开发人员、', JP: '私はデベロッパーです。', KR: '저는 개발자입니다.' },
+      i_am_cool: { EN: 'I am cool.', TH: 'ผมเป็นคนเท่ห์', CN: '我很酷。', JP: '私はクールです。', KR: '저는 멋진 사람입니다.' },
+      i_am_single: { EN: 'I am single.', TH: 'ผมเป็นคนโสด', CN: '我单身。', JP: '私はシングルです。', KR: '저는 싱글입니다.' },
+      i_love_coding: { EN: 'I love coding.', TH: 'ผมรักการเขียนโค้ด', CN: '我喜欢编码。', JP: '私はコーディングが好きです。', KR: '저는 코딩을 좋아합니다.' },
+      i_am_trader: { EN: 'I am trader.', TH: 'ผมเป็นเทรดเดอร์', CN: '我是交易员、', JP: '私はトレーダーです。', KR: '저는 트레이더입니다.' },
+      i_love_trading: { EN: 'I love trading.', TH: 'ผมชอบการเทรด', CN: '我喜欢交易。', JP: '私はトレーディングが好きです。', KR: '저는 트레이딩을 좋아합니다.' },
+      new_ver_developing: { EN: 'New Version is Developing.', TH: 'เว็บไซต์เวอร์ชันใหม่อยู่ระหว่างการพัฒนา', CN: '新版本正在开发中。', JP: '新しいバージョンが開発中です。', KR: '새 버전을 개발 중입니다.' },
+      back_to_top: { EN: 'Scroll up to top.', TH: 'เลื่อนขึ้นด้านบน', CN: '回到顶部。', JP: 'トップに戻る。', KR: '맨 위로 이동' },
+      add_to_home: { EN: 'Install mobile app.', TH: 'ติดตั้ง แอพมือถือ', CN: '安装移动应用程序。', JP: 'モバイルアプリをインストールする。', KR: '모바일 앱 설치' },
+      home: { EN: 'Home', TH: 'หน้าแรก', CN: '主页', JP: 'ホーム', KR: '홈' },
+      cv: { EN: 'CV', TH: 'ซีวี', CN: '简历', JP: 'シーブイ', KR: '이력서' },
+      autobiography: { EN: 'Autobiography', TH: 'อัตชีวประวัติ', CN: '自传', JP: 'じでんき', KR: '자서전' },
+      blogs: { EN: 'Blogs', TH: 'บล็อก', CN: '博客', JP: 'ブログ', KR: '블로그' },
+      life: { EN: 'Life', TH: 'ชีวิต', CN: '生活', JP: '生活', KR: '라이프' },
+      time_machine: { EN: 'Time Machine', TH: 'ไทม์ แมชชีน', CN: '时光机器', JP: 'タイムマシン', KR: '타임머신' },
+      projects: { EN: 'Projects', TH: 'โปรเจค', CN: '项目', JP: 'プロジェクト', KR: '프로젝트' },
     }
 
     // Stateless Language Choose Wrapper 
@@ -315,9 +315,10 @@
       const [isTH, setIsTH] = useState(language === 'TH')
       const [isJP, setIsJP] = useState(language === 'JP')
       const [isCN, setIsCN] = useState(language === 'CN')
+      const [isKR, setIsKR] = useState(language === 'KR')
 
       const clearCacheBooleanLang = () => {
-        setIsEN(false); setIsTH(false); setIsJP(false); setIsCN(false);
+        setIsEN(false); setIsTH(false); setIsJP(false); setIsCN(false); setIsKR(false);
       }
 
       const setCurrentLanguage = (lang = 'EN') => {
@@ -333,6 +334,8 @@
             return setIsJP(true)
           case 'CN':
             return setIsCN(true)
+          case 'KR':
+            return setIsKR(true)
           default:
             break
         }
@@ -349,7 +352,7 @@
           lang,
           currentLanguage,
           setCurrentLanguage,
-          isEN, isTH, isCN, isJP,
+          isEN, isTH, isCN, isJP, isKR,
           // isShowLangChoose,
           // setIsShowLangChoose,
           isShowSideBar,

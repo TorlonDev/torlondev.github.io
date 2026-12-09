@@ -3,7 +3,8 @@ const langAuto = {
     EN: 'Student Life',
     TH: 'ชีวิตสมัยเรียน',
     JP: 'がくせいじだい',
-    CN: '学生时代'
+    CN: '学生时代',
+    KR: '학창 시절'
   }
 }
 

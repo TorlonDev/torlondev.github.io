@@ -3,31 +3,36 @@ const langCV = {
     EN: 'New CV is developing.',
     TH: 'ซีวีเวอร์ชันใหม่กำลังอยู่ในระหว่างการพัฒนา',
     CN: '新的简历正在开发中',
-    JP: '新しいシーブイが開発中です。'
+    JP: '新しいシーブイが開発中です。',
+    KR: '새 이력서를 준비하고 있습니다.'
   },
   go_old_cv: {
     EN: 'Go to old version',
     TH: 'ไปที่ซีวีเวอร์ชันเก่า',
     CN: '转到旧版本',
-    JP: '古いバージョンに移動する'
+    JP: '古いバージョンに移動する',
+    KR: '이전 버전으로 이동'
   },
   download: {
     EN: 'Download as',
     TH: 'ดาวน์โหลด',
     CN: '下载',
-    JP: 'ダウンロード'
+    JP: 'ダウンロード',
+    KR: '다운로드'
   },
   my_full_name: {
     EN: 'NATTHAKORN NAKHASENO',
     TH: 'ณัฐกรณ์ นาคะเสโน',
     CN: 'NATTHAKORN NAKHASENO',
     JP: 'NATTHAKORN NAKHASENO',
+    KR: 'NATTHAKORN NAKHASENO',
   },
   my_role: {
     EN: 'Full Stack Developer / Software Engineer / Trader / Crypto Researcher',
     TH: 'นักพัฒนาเต็มระบบ / วิศวกรซอฟต์แวร์ / เทรดเดอร์ / นักวิจัยคริปโตเคอเรนซี',
     CN: '全栈开发者 / 软件工程师 / 交易员 / 加密货币研究员',
     JP: 'フルスタック開発者 / ソフトウェア技術者。/ トレーダー / 暗号資産研究者。',
+    KR: '풀스택 개발자 / 소프트웨어 엔지니어 / 트레이더 / 암호화폐 연구원',
   },
 
   professional_summary: {
@@ -35,6 +40,7 @@ const langCV = {
     TH: 'สรุปความเป็นมืออาชีพ',
     CN: '职业总结',
     JP: 'しょくむ ようやく',
+    KR: '전문 요약',
   },
 
   professional_detail: [
@@ -42,7 +48,8 @@ const langCV = {
       EN: 'I am an experienced programmer with a proven ability to fix any bug. I never decline tasks and am always willing to take on the most challenging assignments. I frequently choose to select tasks last during task allocation, which often leads me to handle complex tasks, including building systems from scratch, adding new features, fixing bugs, and improving performance.',
       TH: 'ผมเป็นโปรแกรมเมอร์มากประสบการณ์ ไม่มีบั๊กไหนที่ผมแก้ไม่ได้ ผมไม่เคยปฎิเสธงาน ผมเป็นคนที่ชอบเสียสละ เช่น เวลาที่ทีมแบ่งงานกัน ผมจะรอเลือกงานคนสุดท้ายทุกครั้ง ก็เลยมีโอกาสได้ทำงานที่ยากๆ บ่อยครั้ง ทั้งการสร้างทุกอย่างจากจุดเริ่มต้น, การเพิ่มฟีเจอร์ใหม่ๆ, การแก้บั๊ก และการทำให้ระบบเร็วขึ้น',
       CN: '我是一名经验丰富的程序员，具备解决任何错误的能力。我从不拒绝任务，总是愿意接受最具挑战性的工作。我经常在团队分配任务时最后选择，这使我有机会处理复杂的任务，包括从零开始构建系统、添加新功能、修复错误和提升性能。',
-      JP: '私は経験豊富なプログラマーで、どんなバグでも解決できる能力があります。タスクを拒否することはなく、常に最も挑戦的な課題を引き受ける意欲があります。チームでタスクが分配される際には、よく最後にタスクを選ぶことが多く、その結果、システムのゼロからの構築、新機能の追加、バグの修正、パフォーマンスの向上といった複雑なタスクを扱う機会が得られます。'
+      JP: '私は経験豊富なプログラマーで、どんなバグでも解決できる能力があります。タスクを拒否することはなく、常に最も挑戦的な課題を引き受ける意欲があります。チームでタスクが分配される際には、よく最後にタスクを選ぶことが多く、その結果、システムのゼロからの構築、新機能の追加、バグの修正、パフォーマンスの向上といった複雑なタスクを扱う機会が得られます。',
+      KR: '저는 어떤 버그든 해결할 수 있는 경험 많은 프로그래머입니다. 업무를 거절하지 않으며 언제나 가장 어려운 과제에도 기꺼이 도전합니다. 팀에서 업무를 배분할 때 마지막으로 업무를 선택하는 경우가 많아, 시스템을 처음부터 구축하고 새로운 기능을 추가하며 버그를 수정하고 성능을 개선하는 등 복잡한 작업을 자주 맡았습니다.'
     },
   ],
 
@@ -51,108 +58,126 @@ const langCV = {
     TH: 'ชื่อเล่น',
     CN: '昵称',
     JP: '愛称',
+    KR: '별명',
   },
   nationality: {
     EN: 'Nationality',
     TH: 'สัญชาติ',
     CN: '国籍',
     JP: '国籍',
+    KR: '국적',
   },
   address: {
     EN: 'Address',
     TH: 'ที่อยู่',
     CN: '地址',
     JP: '住所',
+    KR: '주소',
   },
   age: {
     EN: 'Age',
     TH: 'อายุ',
     CN: '年龄',
     JP: '年齢',
+    KR: '나이',
   },
   year: {
     EN: 'Year',
     TH: 'ปี',
     CN: '岁',
     JP: '歳',
+    KR: '년',
   },
   month: {
     EN: 'Month',
     TH: 'เดือน',
     CN: '个月',
     JP: 'ヶ月',
+    KR: '개월',
   },
   day: {
     EN: 'Day',
     TH: 'วัน',
     CN: '天',
     JP: '日',
+    KR: '일',
   },
   years: {
     EN: 'Years',
     TH: 'ปี',
     CN: '岁',
     JP: '歳',
+    KR: '년',
   },
   months: {
     EN: 'Months',
     TH: 'เดือน',
     CN: '个月',
     JP: 'ヶ月',
+    KR: '개월',
   },
   days: {
     EN: 'Days',
     TH: 'วัน',
     CN: '天',
     JP: '日',
+    KR: '일',
   },
   life_experience: {
     EN: 'LIFE EXPERIENCE',
     TH: 'ประสบการณ์ชีวิต',
     CN: '人生经历',
     JP: 'じんせいけいけん',
+    KR: '경력 및 활동',
   },
   bnb_hackathon_title: {
     EN: 'BNB Hackathon 2026',
     TH: 'BNB Hackathon 2026',
     CN: 'BNB 黑客松 2026',
     JP: 'BNB ハッカソン 2026',
+    KR: 'BNB 해커톤 2026',
   },
   bnb_hackathon_location: {
     EN: 'Park Hyatt Bangkok',
     TH: 'Park Hyatt กรุงเทพฯ',
     CN: '柏悦酒店',
     JP: 'パークハイアットホテル',
+    KR: '파크 하얏트 방콕',
   },
   project_name: {
     EN: 'Project Name:',
     TH: 'ชื่อโปรเจกต์:',
     CN: '项目名称：',
     JP: 'プロジェクト名：',
+    KR: '프로젝트명:',
   },
   trader_journey_title: {
     EN: 'Jul 2021 - Present',
     TH: 'ก.ค. 2021 - ปัจจุบัน',
     CN: '2021年7月 - 至今',
     JP: '2021年7月 - 現在',
+    KR: '2021년 7월 - 현재',
   },
   trader_journey_detail: {
     EN: 'Transitioned from a programmer to a trader and cryptocurrency market researcher, beginning a new journey focused on trading and market research.',
     TH: 'เปลี่ยนจากโปรแกรมเมอร์มาเป็นเทรดเดอร์และนักวิจัยตลาดคริปโตเคอเรนซี โดยเริ่มเส้นทางใหม่ที่เน้นการเทรดและการวิจัยตลาด',
     CN: '从程序员转型为交易员和加密货币市场研究者，开启专注于交易与市场研究的新旅程。',
     JP: 'プログラマーからトレーダー兼暗号資産市場リサーチャーへ転身し、取引と市場調査に特化した新たな道を歩み始めました。',
+    KR: '프로그래머에서 트레이더이자 암호화폐 시장 연구자로 전향해, 트레이딩과 시장 조사에 집중하는 새로운 여정을 시작했습니다.',
   },
   work_experience: {
     EN: 'WORK EXPERIENCE',
     TH: 'ประสบการณ์ทำงาน',
     CN: '工作经验',
     JP: 'しょくむけいけん',
+    KR: '업무 경력',
   },
   education: {
     EN: 'EDUCATION',
     TH: 'การศึกษา',
     CN: '教育',
     JP: 'きょういく',
+    KR: '학력',
   },
 
   fe_exp_header: {
@@ -160,6 +185,7 @@ const langCV = {
     TH: 'ประสบการณ์ด้านเว็บไซต์และมือถือ',
     CN: '网络与移动开发经验',
     JP: 'ウェブ＆モバイル開発経験',
+    KR: '웹 및 모바일 개발 경험',
   },
 
   be_exp_header: {
@@ -167,6 +193,7 @@ const langCV = {
     TH: 'ประสบการณ์ด้านระบบหลังบ้าน',
     CN: '后台开发经验',
     JP: 'バックエンド開発経験',
+    KR: '백엔드 개발 경험',
   },
 
   db_exp_header: {
@@ -174,6 +201,7 @@ const langCV = {
     TH: 'ประสบการณ์ด้านฐานข้อมูล',
     CN: '数据库开发经验',
     JP: 'データベース開発経験',
+    KR: '데이터베이스 경험',
   },
 
   other_exp_header: {
@@ -181,6 +209,7 @@ const langCV = {
     TH: 'ประสบการณ์อื่นๆที่เกี่ยวข้อง',
     CN: '其他相关经验',
     JP: 'その他の関連経験',
+    KR: '기타 관련 경험',
   },
 
   fe_exp: `HTML | CSS | JS | ES5 & ES6 | Wordpress | Bootstrap | jQuery | Angular 1 | React | Redux | Lodash | Axios | React Native | Java(Android) | ObjectiveC(iOS) | TailwindCSS | NextJS`,
@@ -192,97 +221,111 @@ const langCV = {
     EN: 'Jan',
     TH: 'ม.ค.',
     CN: '一月',
-    JP: '1月'
+    JP: '1月',
+    KR: '1월'
   },
 
   feb: {
     EN: 'Feb',
     TH: 'ก.พ.',
     CN: '二月',
-    JP: '2月'
+    JP: '2月',
+    KR: '2월'
   },
 
   mar: {
     EN: 'Mar',
     TH: 'มี.ค.',
     CN: '三月',
-    JP: '3月'
+    JP: '3月',
+    KR: '3월'
   },
 
   apr: {
     EN: 'Apr',
     TH: 'เม.ย.',
     CN: '四月',
-    JP: '4月'
+    JP: '4月',
+    KR: '4월'
   },
 
   may: {
     EN: 'May',
     TH: 'พ.ค.',
     CN: '五月',
-    JP: '5月'
+    JP: '5月',
+    KR: '5월'
   },
 
   jun: {
     EN: 'Jun',
     TH: 'มิ.ย.',
     CN: '六月',
-    JP: '6月'
+    JP: '6月',
+    KR: '6월'
   },
 
   jul: {
     EN: 'Jul',
     TH: 'ก.ค.',
     CN: '七月',
-    JP: '7月'
+    JP: '7月',
+    KR: '7월'
   },
 
   aug: {
     EN: 'Aug',
     TH: 'ส.ค.',
     CN: '八月',
-    JP: '8月'
+    JP: '8月',
+    KR: '8월'
   },
 
   sep: {
     EN: 'Sep',
     TH: 'ก.ย.',
     CN: '九月',
-    JP: '9月'
+    JP: '9月',
+    KR: '9월'
   },
 
   oct: {
     EN: 'Oct',
     TH: 'ต.ค.',
     CN: '十月',
-    JP: '10月'
+    JP: '10月',
+    KR: '10월'
   },
 
   nov: {
     EN: 'Nov',
     TH: 'พ.ย.',
     CN: '十一月',
-    JP: '11月'
+    JP: '11月',
+    KR: '11월'
   },
 
   dec: {
     EN: 'Dec',
     TH: 'ธ.ค.',
     CN: '十二月',
-    JP: '12月'
+    JP: '12月',
+    KR: '12월'
   },
 
   roles: {
     EN: 'Roles',
     TH: 'หน้าที่',
     CN: '义务',
-    JP: 'ぎむ'
+    JP: 'ぎむ',
+    KR: '담당 업무'
   },
   role: {
     EN: 'Role',
     TH: 'หน้าที่',
     CN: '义务',
-    JP: 'ぎむ'
+    JP: 'ぎむ',
+    KR: '담당 업무'
   },
 
   luma_roles: {
@@ -290,6 +333,7 @@ const langCV = {
     TH: 'นักพัฒนาเต็มระบบ, ผู้สนับสนุนด้านไอที',
     CN: '全栈开发者, 信息技术支持',
     JP: 'フルスタック開発者, アイティーサポート',
+    KR: '풀스택 개발자, IT 지원',
   },
 
   scale_roles: {
@@ -297,6 +341,7 @@ const langCV = {
     TH: 'นักพัฒนาแอพมือถือ และเว็บไซต์',
     CN: '移动应用与网站开发者',
     JP: 'モバイルアプリとウェブデベロッパー',
+    KR: '모바일 앱 및 웹 개발자',
   },
 
   true_roles: {
@@ -304,6 +349,7 @@ const langCV = {
     TH: 'นักศึกษาฝึกงานด้านวิศวกรรมซอฟต์แวร์',
     CN: '软件工程师实习生',
     JP: 'ソフトウェアエンジニアインターン',
+    KR: '소프트웨어 엔지니어 인턴',
   }
 }
 
