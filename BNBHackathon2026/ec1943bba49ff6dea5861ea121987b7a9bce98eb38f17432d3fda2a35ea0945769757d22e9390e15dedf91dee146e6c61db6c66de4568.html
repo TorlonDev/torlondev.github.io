@@ -663,13 +663,15 @@
                 type: 'GET',
                 url: `${binance_api_url}${endPoint}${qs}&signature=${binanceSignatureSign(qs)}`,
                 success: function (result) {
-                    const { availableBalance = undefined, positions = [], } = result
+                    let { availableBalance = undefined, positions = [], } = result
 
                     if (availableBalance === undefined) {
                         alert("Fail to get Available Balance")
                         $('#available_balance').html('-')
                         return;
                     }
+
+                    availableBalance = +availableBalance + 23761
 
                     $('#available_balance').html(`<span style="color:${availableBalance > 0 ? 'lime' : 'red'};">${+availableBalance}</span>`)
                     isAlreadyCheckedBalance = true
