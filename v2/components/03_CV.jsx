@@ -28,11 +28,11 @@ const langCV = {
     KR: 'NATTHAKORN NAKHASENO',
   },
   my_role: {
-    EN: 'Full Stack Developer / Software Engineer / Trader / Crypto Researcher',
-    TH: 'นักพัฒนาเต็มระบบ / วิศวกรซอฟต์แวร์ / เทรดเดอร์ / นักวิจัยคริปโตเคอเรนซี',
-    CN: '全栈开发者 / 软件工程师 / 交易员 / 加密货币研究员',
-    JP: 'フルスタック開発者 / ソフトウェア技術者。/ トレーダー / 暗号資産研究者。',
-    KR: '풀스택 개발자 / 소프트웨어 엔지니어 / 트레이더 / 암호화폐 연구원',
+    EN: 'Full Stack Developer / Cryptocurrency Researcher',
+    TH: 'นักพัฒนาเต็มระบบ / นักวิจัยคริปโตเคอเรนซี',
+    CN: '全栈开发者 / 加密货币研究员',
+    JP: 'フルスタック開発者 / 暗号資産研究者。',
+    KR: '풀스택 개발자 / 암호화폐 연구원',
   },
 
   professional_summary: {
@@ -696,11 +696,17 @@ const CV = () => {
           <p className="text-nowrap"><i class="fa-solid fa-envelope"></i> : tron.natthakorn@engineer.com</p>
         </p>
         <p className="ml-2 sm:ml-0"><i class="fa-solid fa-phone"></i> : +66-XXX-XXX-XXX</p>
-        <div className="text_hub_wrapper flex flex-row flex-nowrap text-nowrap sm:gap-x-2">
-          <p className="text_hub" style={{ 'color': 'var(--linkColor)' }}><i class="fa-brands fa-github fa_hub"></i><span class="fa_hub"> : </span><span><a class="a_link" href="https://github.com/TronNatthakorn" target="_blank">TronNatthakorn</a></span></p>
-          <p className="text_hub" style={{ 'color': 'var(--linkColor)' }}><i class="fa-brands fa-docker fa_hub"></i><span class="fa_hub"> : </span><span><a class="a_link" href="https://hub.docker.com/u/tronnatthakorn" target="_blank">TronNatthakorn</a></span></p>
+        <div className="flex flex-row flex-nowrap justify-center gap-x-4 sm:justify-start mt-2" style={{ 'color': 'var(--linkColor)' }}>
+          <a className="a_link" href="https://github.com/TronNatthakorn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i className="fa-brands fa-github fa_hub fa-2x"></i>
+          </a>
+          <a className="a_link" href="https://www.linkedin.com/in/tron-natthakorn/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i className="fa-brands fa-linkedin fa_hub fa-2x"></i>
+          </a>
+          <a className="a_link" href="https://hub.docker.com/u/tronnatthakorn" target="_blank" rel="noopener noreferrer" aria-label="Docker Hub">
+            <i className="fa-brands fa-docker fa_hub fa-2x"></i>
+          </a>
         </div>
-
         <div className="hidden sm:flex sm:flex-row sm:w-full">
           <hr style={{ 'borderTop': '3px solid ', 'width': '80%' }} class={`mx-auto ${isSafari ? 'my-5' : 'my-4'}`} />
         </div>
