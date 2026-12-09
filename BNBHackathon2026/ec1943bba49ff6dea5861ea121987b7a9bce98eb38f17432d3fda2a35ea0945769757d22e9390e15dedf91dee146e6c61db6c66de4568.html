@@ -123,7 +123,7 @@
                 <tr>
                     <th style="border: 1px solid wheat;"></th>
                     <th style="width: 30px !important; border: 1px solid wheat;">Date</th>
-                    <th style="width: 30px !important; border: 1px solid wheat;">Day</th>
+                    <th style="width: 30px !important; border: 1px solid wheat;">Max Leverage (x)</th>
                     <th style="width: 30px !important; border: 1px solid wheat;">Coin</th>
                     <th style="width: 26px !important; border: 1px solid wheat;">1Day %</th>
 
@@ -484,6 +484,8 @@
                     .rows()
                     .every(function () {
                         let rowData = this.data();
+                        rowData[2] = +(`${rowData[2]}`)
+
                         //console.log(rowData)
                         rowData[4] = +(`${rowData[4]}`.replace(' %', ''))
                         rowData[6] = +rowData[6]
@@ -1508,10 +1510,10 @@
                 const { priceChangePercent, lastPrice, count: countTrade,
                     volume, openPrice, onboardDate, pricePrecision,
                     existLong, existShort,
-                    csv_oldday_order, csv_oldday_percent,
+                    csv_oldday_order, csv_oldday_percent, maxLeverage,
                 } = positionListSymbolKey[symbol]
 
-                const [dateTime, dayStr] = formatUnixDate(onboardDate).split(' | ')
+                const [dateTime] = formatUnixDate(onboardDate).split(' | ')
                 const isNewCoin = onboardDate > timePageFirstLoad
 
                 if (pricePrecision === undefined || !symbol.endsWith('USDT') || arr_no_trade.indexOf(symbol) !== -1) {
@@ -1524,7 +1526,7 @@
                     <tr ${isNewCoin ? 'style="background-color: purple;"' : ''}>
                         <td></td>
                         <td style="width: 30px !important;" class="dt-type-date">${dateTime}</td>
-                        <td style="width: 30px !important;">${dayStr}</td>
+                        <td class="dt-type-numeric" style="width: 30px !important; background-color: ${maxLeverage >= 75 ? '#4caf50 !important; color: black;' : maxLeverage >= 50 ? '#ffeb3b !important; color: black;' : maxLeverage > 0 ? '#f44336 !important; color: black;' : 'transparent'}">${maxLeverage || '0'}</td>
                         <td style="width: 30px !important;">${symbol}</td>
                         <td style="width: 28px !important;" class="dt-type-numeric">${parseFloat(priceChangePercent).toFixed(1)} %</td>
                         <td>
