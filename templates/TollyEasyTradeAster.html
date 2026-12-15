@@ -2401,7 +2401,7 @@
             const now = new Date()
             const currentDay = (`${new Date()}`.split(`${(new Date()).getFullYear()}`)[0] + (new Date()).getFullYear())
             const currentHour = now.getHours()
-            const currentMinute = now.getMinutes()
+            const currentMinute = String(now.getMinutes()).padStart(2, '0')
 
             // result_ranking += `เหรียญน่าสนใจ ${currentDay} เวลา ${currentHour}:${currentMinute}\n(*คำเตือน: ไม่ใช่คำแนะนำการลงทุน เป็นเพียงการวิเคราะห์ความเสี่ยงเท่านั้น)\n\n`
 
@@ -2421,7 +2421,10 @@
 
             // analysis_old_version()
 
-            $('#txt_area_log_ranking').val(`เหรียญน่าสนใจ ${currentDay} เวลา ${currentHour}:${currentMinute}\n(*คำเตือน: ไม่ใช่คำแนะนำการลงทุน เป็นเพียงการวิเคราะห์ความเสี่ยงเท่านั้น)\n\n` + result_ranking)
+            let btcPercentChange = parseFloat(positionListSymbolKey['BTCUSDT'].priceChangePercent).toFixed(2)
+            let btcLastPrice = parseFloat(positionListSymbolKey['BTCUSDT'].lastPrice).toFixed(0)
+
+            $('#txt_area_log_ranking').val(`Aster Trending Coin: ${currentDay} Time ${currentHour}:${currentMinute}\nBTC: ${btcPercentChange}% (${btcLastPrice})\n\n` + result_ranking)
 
             closeModal();
 
